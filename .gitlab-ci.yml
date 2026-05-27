@@ -1,0 +1,166 @@
+# .gitlab-ci.yml — fork-sync-all-gitlab CI/CD pipeline
+#
+# Jobs:
+#   sync-forks          Sync all GitLab forks to their upstreams (scheduled)
+#   mirror-chain        Push mirror chain to downstream namespaces (scheduled)
+#   sync-template       Propagate template files to registered consumers (on push)
+#   ota-deliver         Deliver OTA updates to opted-in projects (on tag)
+#   ota-discover        Discover new opt-ins (scheduled)
+#   sync-to-github      Push shared config back to fork-sync-all on GitHub (on push + scheduled)
+#   ota-opt-in          Manual job: opt this project in to OTA updates
+
+variables:
+  GITLAB_URL: "https://gitlab.com"
+  GITLAB_NAMESPACE: "openos-project"
+  GITLAB_OWNER: "openos-project"
+  GITHUB_REPO: "Interested-Deving-1896/fork-sync-all"
+  GITLAB_PROJECT: "openos-project/fork-sync-all-gitlab"
+
+# ── Sync all forks ────────────────────────────────────────────────────────────
+
+sync-forks:
+  stage: deploy
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $SCHEDULE_JOB == "sync-forks"'
+    - if: '$CI_PIPELINE_SOURCE == "web"'
+      when: manual
+  script:
+    - bash scripts/sync-all-forks-gitlab.sh
+  variables:
+    GITLAB_OWNER: "$GITLAB_OWNER"
+    DRY_RUN: "${DRY_RUN:-false}"
+    FORCE: "${FORCE:-false}"
+  timeout: 6h
+
+# ── Mirror chain ──────────────────────────────────────────────────────────────
+
+mirror-chain:
+  stage: deploy
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $SCHEDULE_JOB == "mirror-chain"'
+    - if: '$CI_PIPELINE_SOURCE == "web"'
+      when: manual
+  script:
+    - bash scripts/mirror-chain-gitlab.sh
+  variables:
+    GITLAB_SOURCE_NS: "$GITLAB_NAMESPACE"
+    GITLAB_DOWNSTREAM: "${GITLAB_DOWNSTREAM:-}"
+    DRY_RUN: "${DRY_RUN:-false}"
+  timeout: 2h
+
+# ── Template sync ─────────────────────────────────────────────────────────────
+
+sync-template:
+  stage: deploy
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+      changes:
+        - config/template-manifest.yml
+        - config/template-consumers-gitlab.yml
+        - .ota/schema.yml
+        - AGENTS.md
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $SCHEDULE_JOB == "sync-template"'
+    - if: '$CI_PIPELINE_SOURCE == "web"'
+      when: manual
+  script:
+    - bash scripts/sync-template-gitlab.sh
+  variables:
+    DRY_RUN: "${DRY_RUN:-false}"
+    FORCE: "${FORCE:-false}"
+  timeout: 30m
+
+# ── OTA deliver ───────────────────────────────────────────────────────────────
+
+ota-deliver:
+  stage: deploy
+  rules:
+    - if: '$CI_COMMIT_TAG =~ /^v[0-9]+\.[0-9]+\.[0-9]+$/'
+    - if: '$CI_PIPELINE_SOURCE == "web"'
+      when: manual
+  script:
+    - |
+      OTA_VERSION="${CI_COMMIT_TAG:-${OTA_VERSION_OVERRIDE:-}}"
+      if [[ -z "$OTA_VERSION" ]]; then
+        echo "OTA_VERSION not set — pass OTA_VERSION_OVERRIDE for manual runs"
+        exit 1
+      fi
+      export OTA_VERSION
+      bash scripts/ota-deliver-gitlab.sh
+  variables:
+    DRY_RUN: "${DRY_RUN:-false}"
+  timeout: 2h
+
+# ── OTA discover ──────────────────────────────────────────────────────────────
+
+ota-discover:
+  stage: deploy
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $SCHEDULE_JOB == "ota-discover"'
+    - if: '$CI_PIPELINE_SOURCE == "web"'
+      when: manual
+  script:
+    - bash scripts/ota-discover-gitlab.sh
+  variables:
+    DRY_RUN: "${DRY_RUN:-false}"
+  timeout: 30m
+
+# ── Cross-variant sync: GitLab → GitHub ──────────────────────────────────────
+# Pushes union-merged registry + blocklist back to fork-sync-all on GitHub.
+# Triggered on push when shared files change, and on hourly schedule.
+
+sync-to-github:
+  stage: deploy
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+      changes:
+        - config/ota-registry-gitlab.yml
+        - config/ota-blocklist-gitlab.yml
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $SCHEDULE_JOB == "sync-to-github"'
+    - if: '$CI_PIPELINE_SOURCE == "web"'
+      when: manual
+  script:
+    - bash scripts/sync-variant-gitlab-to-github.sh
+  variables:
+    DRY_RUN: "${DRY_RUN:-false}"
+  timeout: 15m
+
+# ── OTA opt-in (manual) ───────────────────────────────────────────────────────
+# Run this job manually in a fork to opt in to OTA updates.
+
+ota-opt-in:
+  stage: deploy
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "web"'
+      when: manual
+  script:
+    - |
+      mkdir -p .ota
+      cat > .ota/config.yml << YAML
+      enabled: true
+      repo: "${CI_PROJECT_PATH}"
+      host: gitlab
+      upstream_override: ""
+      pinned_sha: ""
+      pinned_at: ""
+      ota_version: ""
+      mirror_chain_opt_in: false
+      workflow_overrides:
+        claim: []
+        disclaim: []
+      exclude_paths: []
+      include_paths: []
+      contact: "${GITLAB_USER_LOGIN:-}"
+      notify:
+        pr: true
+        auto_merge: false
+      YAML
+
+      git config user.email "ota@fork-sync-all-gitlab"
+      git config user.name "ota-bot"
+      git add .ota/config.yml
+      git diff --cached --quiet && echo "Already opted in" && exit 0
+      git commit -m "chore: opt in to OTA updates [skip ci]"
+      git push "https://oauth2:${GITLAB_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git" HEAD
+
+      echo "Opted in. The next ota-discover run will register this project."
+  timeout: 5m

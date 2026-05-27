@@ -1,0 +1,30 @@
+# config/ota-blocklist-gitlab.yml
+#
+# Defines which GitLab namespaces and repo profiles are excluded from OTA
+# delivery by default. Mirrors the structure of ota-blocklist.yml on the
+# GitHub side. Union-merged with the GitHub variant on every cross-variant sync.
+#
+# Two independent guards — both must pass for a project to be OTA-eligible:
+#   Guard 1 — namespace blocklist (checked by ota-deliver-gitlab.sh + ota-discover-gitlab.sh)
+#   Guard 2 — profile filter (only standalone profile projects are eligible)
+#
+# A project can override both guards with mirror_chain_opt_in: true in .ota/config.yml.
+
+# ── GitLab namespace blocklist ───────────────────────────────────────────────
+# These namespaces form the mirror chain. Projects here are managed by
+# mirror-chain-gitlab.sh and sync-template-gitlab.sh, not OTA.
+gitlab_namespaces:
+  - openos-project
+
+# ── GitHub org blocklist (mirrored from fork-sync-all for reference) ─────────
+# Kept in sync via variant-merge.py union merge. Do not edit manually.
+github_orgs:
+  - Interested-Deving-1896
+  - OpenOS-Project-OSP
+  - OpenOS-Project-Ecosystem-OOC
+
+# ── Profile exclusions ───────────────────────────────────────────────────────
+excluded_profiles:
+  - full
+  - mirror
+  - infra-core

@@ -1,0 +1,12 @@
+# config/ota-registry-gitlab.yml
+#
+# Registry of GitLab projects that have opted in to the OTA update system.
+# Union-merged with config/ota-registry.yml from fork-sync-all (GitHub) on
+# every cross-variant sync — entries from both sides are combined, deduped
+# by repo field, with no data loss.
+#
+# Populated by:
+#   1. Explicit registration — project owner runs ota-opt-in CI job
+#   2. Discovery — ota-discover-gitlab.sh scans forks for .ota/config.yml
+
+opted_in: []

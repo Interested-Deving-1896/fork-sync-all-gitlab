@@ -1,0 +1,25 @@
+# config/template-consumers-gitlab.yml
+#
+# GitLab projects that receive template file propagation from fork-sync-all-gitlab
+# via sync-template-gitlab.sh. Equivalent of template-consumers.yml on the GitHub side.
+#
+# Profiles:
+#   full        — all template files including mirror chain workflows
+#   mirror      — mirror chain workflows + shared infra
+#   infra-core  — shared infra only (no mirror chain)
+#   standalone  — minimal: PR automation + OTA machinery only
+#
+# Fields:
+#   name      Full GitLab project path (namespace/project)
+#   profile   One of: full | mirror | infra-core | standalone
+#   disabled  true to pause template sync without removing the entry
+
+consumers:
+  # ── fork-sync-all-gitlab itself ──────────────────────────────────────────
+  - name: openos-project/fork-sync-all-gitlab
+    profile: full
+
+  # ── Add GitLab consumer projects below ───────────────────────────────────
+  # Example:
+  # - name: openos-project/some-project
+  #   profile: mirror
