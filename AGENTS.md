@@ -74,14 +74,14 @@ All scripts are plug-and-play via env vars — no hardcoded namespaces:
 
 ## Cross-variant sync
 
-Shared files are kept in sync between the two variants automatically:
+Shared files are reconciled between the variants through a controlled, reviewable path:
 
 ### What syncs
 
 | File | Strategy |
 |---|---|
-| `config/ota-registry.yml` / `config/ota-registry-gitlab.yml` | Union merge — entries from both sides combined, deduped by `repo` field |
-| `config/ota-blocklist.yml` / `config/ota-blocklist-gitlab.yml` | Union merge — org/namespace lists combined, deduped |
+| `config/ota-registry.yml` / `config/ota-registry-gitlab.yml` | YAML-aware union merge — entries combined by repo; conflicting fields fail closed |
+| `config/ota-blocklist.yml` / `config/ota-blocklist-gitlab.yml` | YAML-aware union merge — known lists combined; unknown fields preserved or conflict |
 | `.ota/schema.yml` | GitHub wins — GitLab copy overwritten from GitHub |
 | `AGENTS.md` | GitHub wins |
 | `CHANGELOG.md` | GitHub wins |
@@ -100,18 +100,14 @@ Shared files are kept in sync between the two variants automatically:
 | Trigger | Direction | What |
 |---|---|---|
 | Push to main (shared file changed) | GitHub → GitLab | `sync-to-gitlab-variant.yml` |
-| Push to main (shared file changed) | GitLab → GitHub | `sync-to-github` CI job |
-| Hourly schedule | Both | Full reconciliation via `variant-merge.py` |
+| Push to main (shared file changed) | GitLab → GitHub | `sync-to-github` stages a candidate branch and draft PR; never writes canonical main |
+| Hourly schedule | Both | Report-only reconciliation by default; GitLab-originated GitHub changes become candidate PRs |
 
 ### Conflict resolution
 
-Union-merge files: entries from both sides are combined. No entry is ever
-deleted by a sync — only additions. To remove an entry, delete it explicitly
-on both sides.
+Union-merge files are parsed with PyYAML. Registry entries are combined by the case-insensitive repo identity; non-conflicting fields are preserved. Conflicting values for the same repo fail closed for manual review. Blocklist lists are unioned, and unknown root fields are preserved unless they conflict. YAML comments are parsed rather than treated as data. No entry is deleted by the merge.
 
-GitHub-wins files: the GitLab copy is always overwritten from GitHub. Do not
-edit these files on the GitLab side — changes will be overwritten on the next
-sync.
+GitHub-wins files: the GitLab copy is updated from GitHub on the GitHub-to-GitLab path. Do not edit these files on the GitLab side — changes are not accepted as canonical policy.
 
 
 ## Mutation safety contract
@@ -131,9 +127,13 @@ projects are created private by default until visibility inheritance is
 implemented and verified.
 
 GitHub `Interested-Deving-1896/fork-sync-all` remains the authoritative FSA
-source. This GitLab variant is an execution adapter and recovery surface; its
-GitHub-bound configuration changes are controlled candidate updates, not an
-independent source of FSA implementation truth.
+source. This GitLab variant is an execution adapter and recovery surface. The
+GitLab-to-GitHub path stages union-merged configuration on a deterministic
+candidate branch and opens a draft PR with source project/ref/SHA provenance.
+It never writes GitLab-originated content to canonical `main`, never auto-merges,
+and reuses an existing open candidate PR for identical source state. Stale SHA
+conflicts, closed prior candidate PRs, ambiguous YAML, and non-404 API errors
+fail closed.
 
 ## gitlab-enhanced integration
 
@@ -193,7 +193,8 @@ bash scripts/sync-all-forks-gitlab.sh
 # Dry-run mirror chain
 DRY_RUN=true GITLAB_SOURCE_NS=openos-project bash scripts/mirror-chain-gitlab.sh
 
-# Cross-variant sync (requires both tokens)
+# Cross-variant sync (requires both tokens and the pinned YAML dependency)
+python3 -m pip install -r requirements.txt
 export GH_TOKEN=ghp_...
 bash scripts/sync-variant-gitlab-to-github.sh
 ```
