@@ -48,3 +48,5 @@ jobs:
           for file in config/*.yml; do python -c "import sys,yaml; yaml.safe_load(open(sys.argv[1], encoding='utf-8'))" "$file"; done
       - name: Run safety contract tests
         run: python tests/test_safety_contract.py
+      - name: Run variant merge tests
+        run: python tests/test_variant_merge.py
