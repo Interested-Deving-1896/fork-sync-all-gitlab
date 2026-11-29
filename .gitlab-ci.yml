@@ -28,7 +28,7 @@ sync-forks:
     - bash scripts/sync-all-forks-gitlab.sh
   variables:
     GITLAB_OWNER: "$GITLAB_OWNER"
-    DRY_RUN: "${DRY_RUN:-false}"
+    DRY_RUN: "${DRY_RUN:-true}"
     FORCE: "${FORCE:-false}"
   timeout: 6h
 
@@ -45,7 +45,7 @@ mirror-chain:
   variables:
     GITLAB_SOURCE_NS: "$GITLAB_NAMESPACE"
     GITLAB_DOWNSTREAM: "${GITLAB_DOWNSTREAM:-}"
-    DRY_RUN: "${DRY_RUN:-false}"
+    DRY_RUN: "${DRY_RUN:-true}"
   timeout: 2h
 
 # ── Template sync ─────────────────────────────────────────────────────────────
@@ -65,7 +65,7 @@ sync-template:
   script:
     - bash scripts/sync-template-gitlab.sh
   variables:
-    DRY_RUN: "${DRY_RUN:-false}"
+    DRY_RUN: "${DRY_RUN:-true}"
     FORCE: "${FORCE:-false}"
   timeout: 30m
 
@@ -87,7 +87,7 @@ ota-deliver:
       export OTA_VERSION
       bash scripts/ota-deliver-gitlab.sh
   variables:
-    DRY_RUN: "${DRY_RUN:-false}"
+    DRY_RUN: "${DRY_RUN:-true}"
   timeout: 2h
 
 # ── OTA discover ──────────────────────────────────────────────────────────────
@@ -101,7 +101,7 @@ ota-discover:
   script:
     - bash scripts/ota-discover-gitlab.sh
   variables:
-    DRY_RUN: "${DRY_RUN:-false}"
+    DRY_RUN: "${DRY_RUN:-true}"
   timeout: 30m
 
 # ── Cross-variant sync: GitLab → GitHub ──────────────────────────────────────
@@ -121,7 +121,7 @@ sync-to-github:
   script:
     - bash scripts/sync-variant-gitlab-to-github.sh
   variables:
-    DRY_RUN: "${DRY_RUN:-false}"
+    DRY_RUN: "${DRY_RUN:-true}"
   timeout: 15m
 
 # ── OTA opt-in (manual) ───────────────────────────────────────────────────────
