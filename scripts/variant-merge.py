@@ -13,6 +13,7 @@ import base64
 import copy
 import hashlib
 import json
+import os
 import sys
 import urllib.error
 import urllib.parse
@@ -37,6 +38,7 @@ GITHUB_WINS_FILES = {
     "config/template-manifest.yml",
 }
 ALL_SHARED_FILES = UNION_MERGE_FILES | GITHUB_WINS_FILES
+POLICY_VERSION = "variant-merge-policy-v1"
 GITLAB_FILE_MAP = {
     "config/ota-registry.yml": "config/ota-registry-gitlab.yml",
     "config/ota-blocklist.yml": "config/ota-blocklist-gitlab.yml",
@@ -208,6 +210,8 @@ def merge_ota_registry(gh_content: str, gl_content: str) -> str:
             continue
         current = entries_by_repo[key]
         for field, value in entry.items():
+            if field == "repo" and str(value).casefold() == str(current["repo"]).casefold():
+                continue
             if field in current and current[field] != value:
                 raise MergeError(
                     f"conflicting value for repo {repo!r}, field {field!r}; manual review required"
@@ -332,11 +336,17 @@ def stage_github_candidate(token: str, repo: str, files: dict[str, str],
     body = (
         "<!-- fsa-variant-merge:v1 "
         f"operation_id={operation_id} source_project_id={source_project_id} "
-        f"source_ref={source_ref} source_sha={source_sha} -->\n\n"
+        f"source_ref={source_ref} source_sha={source_sha} target_base_sha={base_sha} "
+        f"tree_digest={content_digest} policy_version={POLICY_VERSION} "
+        f"pipeline_id={os.environ.get('CI_PIPELINE_ID', 'unknown')} -->\n\n"
         "This is a **candidate contribution** from the GitLab FSA adapter.\n\n"
         f"- Source project: {source_project} (ID {source_project_id})\n"
         f"- Source ref: {source_ref}\n"
         f"- Observed source commit: {source_sha}\n"
+        f"- Target base commit: {base_sha}\n"
+        f"- Content/tree digest: {content_digest}\n"
+        f"- Policy version: {POLICY_VERSION}\n"
+        f"- GitLab pipeline: {os.environ.get('CI_PIPELINE_URL') or os.environ.get('CI_PIPELINE_ID', 'unavailable')}\n"
         f"- Candidate branch: {branch}\n"
         f"- Files: {', '.join(sorted(files))}\n\n"
         "GitHub remains the canonical source of truth. This workflow does not "
