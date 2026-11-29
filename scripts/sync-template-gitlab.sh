@@ -26,7 +26,7 @@ source "${SCRIPT_DIR}/gl-api.sh"
 
 CONSUMERS_FILE="${CONSUMERS_FILE:-config/template-consumers-gitlab.yml}"
 MANIFEST_FILE="${MANIFEST_FILE:-config/template-manifest.yml}"
-DRY_RUN="${DRY_RUN:-false}"
+DRY_RUN="${DRY_RUN:-true}"
 REPO_FILTER="${REPO_FILTER:-}"
 FORCE="${FORCE:-false}"
 
