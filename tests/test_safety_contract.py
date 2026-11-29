@@ -46,6 +46,8 @@ class SafetyContractTests(unittest.TestCase):
                 self.assertIn('APPLY_CHANGES="${APPLY_CHANGES:-false}"', script)
                 self.assertNotIn("--github-token", script)
                 self.assertNotIn("--gitlab-token", script)
+                self.assertNotIn("--github-token", script)
+                self.assertNotIn("--gitlab-token", script)
 
     def test_variant_merge_fails_closed_and_requires_explicit_apply(self):
         script = self.read("scripts/variant-merge.py")
@@ -55,7 +57,10 @@ class SafetyContractTests(unittest.TestCase):
         self.assertIn('GitHub candidate PR writes require --allow-github-writes', script)
         self.assertIn('stage_github_candidate', script)
         self.assertIn('"branch": branch', script)
-        self.assertNotIn('gh_put(args.github_token', script)
+        self.assertNotIn("args.github_token", script)
+        self.assertNotIn("args.gitlab_token", script)
+        self.assertIn('os.environ.get("GH_TOKEN")', script)
+        self.assertIn('os.environ.get("GITLAB_TOKEN")', script)
 
     def test_ci_sync_jobs_default_to_dry_run(self):
         ci = self.read(".gitlab-ci.yml")
