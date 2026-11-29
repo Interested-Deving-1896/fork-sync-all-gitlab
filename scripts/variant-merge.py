@@ -244,7 +244,8 @@ def stage_github_candidate(token: str, repo: str, files: dict[str, str],
     """Stage GitLab-originated changes on a deterministic branch and draft PR."""
     if not files:
         return {"status": "no_changes"}
-    digest_input = json.dumps(files, sort_keys=True, separators=(",", ":")).encode()
+    digest_payload = {"files": files, "source_project_id": source_project_id, "source_ref": source_ref, "source_sha": source_sha}
+    digest_input = json.dumps(digest_payload, sort_keys=True, separators=(",", ":")).encode()
     content_digest = hashlib.sha256(digest_input).hexdigest()
     branch = f"fsa/gitlab-candidate/variant-merge-{content_digest[:12]}"
     operation_id = hashlib.sha256(
