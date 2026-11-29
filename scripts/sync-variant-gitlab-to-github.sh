@@ -28,7 +28,21 @@ set -uo pipefail
 GITHUB_REPO="${GITHUB_REPO:-Interested-Deving-1896/fork-sync-all}"
 GITLAB_PROJECT="${GITLAB_PROJECT:-openos-project/fork-sync-all-gitlab}"
 GITLAB_URL="${GITLAB_URL:-https://gitlab.com}"
-DRY_RUN="${DRY_RUN:-false}"
+DRY_RUN="${DRY_RUN:-true}"
+APPLY_CHANGES="${APPLY_CHANGES:-false}"
+if [[ "$DRY_RUN" == "true" ]]; then
+  DRY_RUN_ARGS=(--dry-run)
+elif [[ "$DRY_RUN" == "false" && "$APPLY_CHANGES" == "true" ]]; then
+  DRY_RUN_ARGS=()
+else
+  echo "Refusing to apply: require DRY_RUN=false and APPLY_CHANGES=true." >&2
+  exit 2
+fi
+GITHUB_WRITE_ENABLED="${GITHUB_WRITE_ENABLED:-false}"
+if [[ "$DRY_RUN" == "false" && "$GITHUB_WRITE_ENABLED" != "true" ]]; then
+  echo "Refusing GitHub writes: require GITHUB_WRITE_ENABLED=true." >&2
+  exit 2
+fi
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
@@ -45,4 +59,4 @@ python3 "${SCRIPT_DIR}/variant-merge.py" \
   --gitlab-project "$GITLAB_PROJECT" \
   --gitlab-url     "$GITLAB_URL" \
   --direction      gitlab-to-github \
-  ${DRY_RUN:+--dry-run}
+  "${DRY_RUN_ARGS[@]}"
