@@ -28,7 +28,7 @@ source "${SCRIPT_DIR}/gl-api.sh"
 REGISTRY_FILE="${REGISTRY_FILE:-config/ota-registry-gitlab.yml}"
 BLOCKLIST_FILE="${BLOCKLIST_FILE:-config/ota-blocklist-gitlab.yml}"
 MANIFEST_FILE="${MANIFEST_FILE:-config/template-manifest.yml}"
-DRY_RUN="${DRY_RUN:-false}"
+DRY_RUN="${DRY_RUN:-true}"
 REPO_FILTER="${REPO_FILTER:-}"
 
 delivered=0; skipped=0; failed=0

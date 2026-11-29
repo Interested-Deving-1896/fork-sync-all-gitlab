@@ -27,7 +27,7 @@ source "${SCRIPT_DIR}/gl-api.sh"
 
 : "${GITLAB_OWNER:?GITLAB_OWNER is required}"
 
-DRY_RUN="${DRY_RUN:-false}"
+DRY_RUN="${DRY_RUN:-true}"
 FORCE="${FORCE:-false}"
 REPO_FILTER="${REPO_FILTER:-}"
 BRANCH_FILTER="${BRANCH_FILTER:-}"
@@ -44,6 +44,11 @@ BUDGET_SECONDS=$(( 335 * 60 ))
 # Sync default branch via GitLab merge_upstream API
 sync_default_branch_gl() {
   local project_id="$1" branch="$2"
+
+  if [[ "$DRY_RUN" == "true" ]]; then
+    echo "    dry-run: merge_upstream not called"
+    return 0
+  fi
 
   local result
   result=$(gl_api POST "projects/${project_id}/repository/merge_upstream" \
@@ -67,6 +72,11 @@ sync_default_branch_gl() {
 # Git-based fallback: clone fork, fetch upstream, force-push
 git_fallback_sync_gl() {
   local clone_url="$1" upstream_url="$2" branch="$3"
+
+  if [[ "$DRY_RUN" == "true" ]]; then
+    echo "    fallback: dry-run; no push performed"
+    return 0
+  fi
 
   if ! command -v git &>/dev/null; then
     echo "    fallback: git not available"
@@ -100,7 +110,13 @@ git_fallback_sync_gl() {
   fi
 
   echo "    fallback: force-pushing upstream/${branch} → origin/${branch}..."
-  if ! git push --quiet --force origin "upstream/${branch}:refs/heads/${branch}" 2>/dev/null; then
+  local push_status=0
+  if [[ "$FORCE" == "true" ]]; then
+    git push --quiet --force-with-lease origin "upstream/${branch}:refs/heads/${branch}" 2>/dev/null || push_status=$?
+  else
+    git push --quiet origin "upstream/${branch}:refs/heads/${branch}" 2>/dev/null || push_status=$?
+  fi
+  if [[ "$push_status" -ne 0 ]]; then
     echo "    fallback: push failed"
     popd >/dev/null
     return 1
@@ -215,4 +231,5 @@ echo "  Synced:           ${synced}"
 echo "  Failed:           ${failed}"
 echo "  Skipped:          ${skipped}"
 echo "========================================"
+[[ "$failed" -gt 0 ]] && exit 1
 exit 0

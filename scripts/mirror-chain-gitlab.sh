@@ -16,7 +16,7 @@
 #   GITLAB_DOWNSTREAM   Space-separated downstream namespaces to mirror into
 #                       Default: empty (no downstream push)
 #   REPO_FILTER         Substring filter on project name
-#   DRY_RUN             false
+#   DRY_RUN             true (default; set false to apply)
 #   SUBGROUP_MAP        Path to subgroup map YAML (default: config/gitlab-subgroups.yml)
 #
 set -uo pipefail
@@ -27,7 +27,7 @@ source "${SCRIPT_DIR}/gl-api.sh"
 
 : "${GITLAB_SOURCE_NS:?GITLAB_SOURCE_NS is required}"
 
-DRY_RUN="${DRY_RUN:-false}"
+DRY_RUN="${DRY_RUN:-true}"
 REPO_FILTER="${REPO_FILTER:-}"
 GITLAB_DOWNSTREAM="${GITLAB_DOWNSTREAM:-}"
 SUBGROUP_MAP="${SUBGROUP_MAP:-config/gitlab-subgroups.yml}"
@@ -144,7 +144,7 @@ for item in items:
   pushd "${tmpdir}/repo.git" >/dev/null
   # Push all refs except GitLab-only branches we want to preserve
   local push_rc=0
-  git push --quiet --force "$auth_target" \
+  git push --quiet "$auth_target" \
     'refs/heads/*:refs/heads/*' \
     'refs/tags/*:refs/tags/*' 2>/dev/null || push_rc=$?
   popd >/dev/null
