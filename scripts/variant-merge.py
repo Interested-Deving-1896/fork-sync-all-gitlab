@@ -373,8 +373,6 @@ def main() -> None:
     parser = argparse.ArgumentParser(
         description="Merge shared config between canonical GitHub FSA and its GitLab adapter"
     )
-    parser.add_argument("--github-token", required=True)
-    parser.add_argument("--gitlab-token", required=True)
     parser.add_argument("--github-repo", default="Interested-Deving-1896/fork-sync-all")
     parser.add_argument("--gitlab-project", default="openos-project/fork-sync-all-gitlab")
     parser.add_argument("--gitlab-url", default="https://gitlab.com")
@@ -390,6 +388,10 @@ def main() -> None:
         help="Permit GitHub candidate-branch and draft-PR creation; never writes default branch",
     )
     args = parser.parse_args()
+    github_token = os.environ.get("GH_TOKEN")
+    gitlab_token = os.environ.get("GITLAB_TOKEN")
+    if not github_token or not gitlab_token:
+        parser.error("GH_TOKEN and GITLAB_TOKEN environment variables are required")
     if args.apply and args.dry_run:
         parser.error("--apply and --dry-run cannot be used together")
     if args.apply and args.direction in ("both", "gitlab-to-github") and not args.allow_github_writes:
@@ -398,7 +400,7 @@ def main() -> None:
 
     encoded_project = urllib.parse.quote(args.gitlab_project, safe="")
     gl_project = gl_get(
-        args.gitlab_token, args.gitlab_url, f"projects/{encoded_project}"
+        gitlab_token, args.gitlab_url, f"projects/{encoded_project}"
     )
     if not isinstance(gl_project, dict) or not gl_project.get("id"):
         raise MergeError("cannot establish GitLab project identity")
@@ -427,7 +429,7 @@ def main() -> None:
         print(f"\nProcessing GitHub:{github_path} ↔ GitLab:{gitlab_path}...")
         try:
             gh_content, gh_sha = fetch_github_file(
-                args.github_token, args.github_repo, github_path
+                github_token, args.github_repo, github_path
             )
         except Exception as exc:
             print(f"  ERROR: Cannot fetch authoritative GitHub source: {exc}", file=sys.stderr)
