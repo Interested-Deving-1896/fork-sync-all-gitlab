@@ -27,7 +27,7 @@ source "${SCRIPT_DIR}/gl-api.sh"
 
 : "${GITLAB_OWNER:?GITLAB_OWNER is required}"
 
-DRY_RUN="${DRY_RUN:-false}"
+DRY_RUN="${DRY_RUN:-true}"
 FORCE="${FORCE:-false}"
 REPO_FILTER="${REPO_FILTER:-}"
 BRANCH_FILTER="${BRANCH_FILTER:-}"
