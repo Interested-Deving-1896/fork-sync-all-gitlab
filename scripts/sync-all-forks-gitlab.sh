@@ -68,6 +68,11 @@ sync_default_branch_gl() {
 git_fallback_sync_gl() {
   local clone_url="$1" upstream_url="$2" branch="$3"
 
+  if [[ "$DRY_RUN" == "true" ]]; then
+    echo "    fallback: dry-run; no push performed"
+    return 0
+  fi
+
   if ! command -v git &>/dev/null; then
     echo "    fallback: git not available"
     return 1
@@ -100,7 +105,13 @@ git_fallback_sync_gl() {
   fi
 
   echo "    fallback: force-pushing upstream/${branch} → origin/${branch}..."
-  if ! git push --quiet --force origin "upstream/${branch}:refs/heads/${branch}" 2>/dev/null; then
+  local push_status=0
+  if [[ "$FORCE" == "true" ]]; then
+    git push --quiet --force-with-lease origin "upstream/${branch}:refs/heads/${branch}" 2>/dev/null || push_status=$?
+  else
+    git push --quiet origin "upstream/${branch}:refs/heads/${branch}" 2>/dev/null || push_status=$?
+  fi
+  if [[ "$push_status" -ne 0 ]]; then
     echo "    fallback: push failed"
     popd >/dev/null
     return 1
