@@ -45,6 +45,11 @@ BUDGET_SECONDS=$(( 335 * 60 ))
 sync_default_branch_gl() {
   local project_id="$1" branch="$2"
 
+  if [[ "$DRY_RUN" == "true" ]]; then
+    echo "    dry-run: merge_upstream not called"
+    return 0
+  fi
+
   local result
   result=$(gl_api POST "projects/${project_id}/repository/merge_upstream" \
     -d "{\"branch\":\"${branch}\"}") || {
@@ -226,4 +231,5 @@ echo "  Synced:           ${synced}"
 echo "  Failed:           ${failed}"
 echo "  Skipped:          ${skipped}"
 echo "========================================"
+[[ "$failed" -gt 0 ]] && exit 1
 exit 0
