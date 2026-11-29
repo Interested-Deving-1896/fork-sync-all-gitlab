@@ -51,7 +51,7 @@ class SafetyContractTests(unittest.TestCase):
 
     def test_ci_sync_jobs_default_to_dry_run(self):
         ci = self.read(".gitlab-ci.yml")
-        self.assertIn('DRY_RUN: "${DRY_RUN:-true}"', ci)
+        self.assertIn('  DRY_RUN: "true"', ci)
 
 
 if __name__ == "__main__":
