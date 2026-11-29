@@ -123,7 +123,7 @@ ota-discover:
   timeout: 30m
 
 # ── Cross-variant sync: GitLab → GitHub ──────────────────────────────────────
-# Pushes union-merged registry + blocklist back to fork-sync-all on GitHub.
+# Opens a draft candidate PR for union-merged registry + blocklist changes on GitHub.
 # Triggered on push when shared files change, and on hourly schedule.
 
 sync-to-github:
@@ -137,6 +137,7 @@ sync-to-github:
     - if: '$CI_PIPELINE_SOURCE == "web"'
       when: manual
   script:
+    - python3 -m pip install --disable-pip-version-check -r requirements.txt
     - bash scripts/sync-variant-gitlab-to-github.sh
   variables:
     DRY_RUN: "${DRY_RUN:-true}"
