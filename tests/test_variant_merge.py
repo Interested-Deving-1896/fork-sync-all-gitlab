@@ -109,7 +109,7 @@ class CandidatePullRequestTests(unittest.TestCase):
                 "group/project", 42, "main", "a" * 40,
             )
         self.assertEqual(result["status"], "created_draft_pr")
-        self.assertTrue(put.call_args.kwargs["payload"]["branch"].startswith("fsa/gitlab-candidate/"))
+        self.assertTrue(put.call_args.args[2]["branch"].startswith("fsa/gitlab-candidate/"))
         self.assertNotEqual(put.call_args.kwargs["payload"]["branch"], "main")
         self.assertEqual(post.call_args.args[1], "repos/owner/repo/pulls")
         self.assertTrue(post.call_args.args[2]["draft"])
