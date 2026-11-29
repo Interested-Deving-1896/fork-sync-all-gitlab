@@ -46,8 +46,6 @@ class SafetyContractTests(unittest.TestCase):
                 self.assertIn('APPLY_CHANGES="${APPLY_CHANGES:-false}"', script)
                 self.assertNotIn("--github-token", script)
                 self.assertNotIn("--gitlab-token", script)
-                self.assertNotIn("--github-token", script)
-                self.assertNotIn("--gitlab-token", script)
 
     def test_variant_merge_fails_closed_and_requires_explicit_apply(self):
         script = self.read("scripts/variant-merge.py")
