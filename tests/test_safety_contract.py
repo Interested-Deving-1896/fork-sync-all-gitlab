@@ -50,7 +50,10 @@ class SafetyContractTests(unittest.TestCase):
         self.assertIn('args.dry_run = not args.apply', script)
         self.assertIn('Cannot fetch authoritative GitHub source', script)
         self.assertIn('Cannot fetch GitLab target state', script)
-        self.assertIn('GitHub writes require --allow-github-writes', script)
+        self.assertIn('GitHub candidate PR writes require --allow-github-writes', script)
+        self.assertIn('stage_github_candidate', script)
+        self.assertIn('"branch": branch', script)
+        self.assertNotIn('gh_put(args.github_token', script)
 
     def test_ci_sync_jobs_default_to_dry_run(self):
         ci = self.read(".gitlab-ci.yml")
