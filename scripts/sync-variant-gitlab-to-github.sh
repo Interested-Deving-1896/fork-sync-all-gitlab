@@ -33,7 +33,7 @@ APPLY_CHANGES="${APPLY_CHANGES:-false}"
 if [[ "$DRY_RUN" == "true" ]]; then
   DRY_RUN_ARGS=(--dry-run)
 elif [[ "$DRY_RUN" == "false" && "$APPLY_CHANGES" == "true" ]]; then
-  DRY_RUN_ARGS=()
+  DRY_RUN_ARGS=(--apply --allow-github-writes)
 else
   echo "Refusing to apply: require DRY_RUN=false and APPLY_CHANGES=true." >&2
   exit 2
