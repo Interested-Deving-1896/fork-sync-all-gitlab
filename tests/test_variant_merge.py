@@ -113,6 +113,9 @@ class CandidatePullRequestTests(unittest.TestCase):
         self.assertNotEqual(put.call_args.args[2]["branch"], "main")
         self.assertEqual(post.call_args.args[1], "repos/owner/repo/pulls")
         self.assertTrue(post.call_args.args[2]["draft"])
+        body = post.call_args.args[2]["body"]
+        for marker in ("source_project_id=42", "source_sha=", "target_base_sha=base-sha", "tree_digest=", "policy_version=variant-merge-policy-v1", "pipeline_id="):
+            self.assertIn(marker, body)
 
     def test_identical_existing_open_candidate_is_reused_without_duplicate_pr(self):
         responses = self.setup_candidate(
