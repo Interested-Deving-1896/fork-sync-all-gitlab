@@ -15,6 +15,9 @@ variables:
   GITLAB_OWNER: "openos-project"
   GITHUB_REPO: "Interested-Deving-1896/fork-sync-all"
   GITLAB_PROJECT: "openos-project/fork-sync-all-gitlab"
+  DRY_RUN: "true"
+  APPLY_CHANGES: "false"
+  GITHUB_WRITE_ENABLED: "false"
 
 # ── Safety and syntax checks ─────────────────────────────────────────────────
 # Run read-only checks before any mutation-capable deploy jobs.
@@ -41,7 +44,6 @@ sync-forks:
     - bash scripts/sync-all-forks-gitlab.sh
   variables:
     GITLAB_OWNER: "$GITLAB_OWNER"
-    DRY_RUN: "${DRY_RUN:-true}"
     FORCE: "${FORCE:-false}"
   timeout: 6h
 
