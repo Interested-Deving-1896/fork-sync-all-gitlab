@@ -113,6 +113,28 @@ GitHub-wins files: the GitLab copy is always overwritten from GitHub. Do not
 edit these files on the GitLab side — changes will be overwritten on the next
 sync.
 
+
+## Mutation safety contract
+
+All mutation-capable scripts default to report-only/dry-run behavior. In CI, the
+project-level YAML default is `DRY_RUN=true`; pipeline variables may override it
+only for a deliberately authorized run. Cross-variant sync additionally requires
+`APPLY_CHANGES=true`. GitLab-to-GitHub writes additionally require
+`GITHUB_WRITE_ENABLED=true`. The Python reconciler defaults to dry-run and
+requires `--apply`; GitHub writes also require `--allow-github-writes`.
+
+Mirror-chain pushes are fast-forward-only and do not overwrite divergent target
+refs. Fork-sync fallback pushes are fast-forward-only unless `FORCE=true`, which
+uses `--force-with-lease`. A failed authoritative-source or target-state read
+stops reconciliation rather than substituting empty content. New downstream
+projects are created private by default until visibility inheritance is
+implemented and verified.
+
+GitHub `Interested-Deving-1896/fork-sync-all` remains the authoritative FSA
+source. This GitLab variant is an execution adapter and recovery surface; its
+GitHub-bound configuration changes are controlled candidate updates, not an
+independent source of FSA implementation truth.
+
 ## gitlab-enhanced integration
 
 `fork-sync-all-gitlab` is the script layer that `gitlab-enhanced` (Go CLI)
