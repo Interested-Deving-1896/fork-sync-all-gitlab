@@ -16,6 +16,19 @@ variables:
   GITHUB_REPO: "Interested-Deving-1896/fork-sync-all"
   GITLAB_PROJECT: "openos-project/fork-sync-all-gitlab"
 
+# ── Safety and syntax checks ─────────────────────────────────────────────────
+# Run read-only checks before any mutation-capable deploy jobs.
+
+safety-static-checks:
+  stage: test
+  image: python:3.12
+  script:
+    - for script in scripts/*.sh; do bash -n "$script"; done
+    - python3 -c "import ast; ast.parse(open('scripts/variant-merge.py', encoding='utf-8').read())"
+    - python3 tests/test_safety_contract.py
+  rules:
+    - when: always
+
 # ── Sync all forks ────────────────────────────────────────────────────────────
 
 sync-forks:
