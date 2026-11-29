@@ -16,7 +16,7 @@
 #   GITLAB_DOWNSTREAM   Space-separated downstream namespaces to mirror into
 #                       Default: empty (no downstream push)
 #   REPO_FILTER         Substring filter on project name
-#   DRY_RUN             false
+#   DRY_RUN             true (default; set false to apply)
 #   SUBGROUP_MAP        Path to subgroup map YAML (default: config/gitlab-subgroups.yml)
 #
 set -uo pipefail
