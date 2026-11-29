@@ -1,0 +1,45 @@
+name: GitLab Adapter Safety
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - ".gitlab-ci.yml"
+      - "AGENTS.md"
+      - "scripts/**"
+      - "tests/**"
+      - ".github/workflows/adapter-safety.yml"
+  push:
+    branches: [main]
+    paths:
+      - ".gitlab-ci.yml"
+      - "AGENTS.md"
+      - "scripts/**"
+      - "tests/**"
+      - ".github/workflows/adapter-safety.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  static-safety:
+    name: Static safety and syntax
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4.3.1
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check shell syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          for script in scripts/*.sh; do
+            bash -n "$script"
+          done
+      - name: Check Python syntax
+        run: python -c "import ast; ast.parse(open('scripts/variant-merge.py', encoding='utf-8').read())"
+      - name: Run safety contract tests
+        run: python tests/test_safety_contract.py
