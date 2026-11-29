@@ -16,6 +16,9 @@ class SafetyContractTests(unittest.TestCase):
             "scripts/mirror-chain-gitlab.sh",
             "scripts/sync-variant-github-to-gitlab.sh",
             "scripts/sync-variant-gitlab-to-github.sh",
+            "scripts/sync-template-gitlab.sh",
+            "scripts/ota-deliver-gitlab.sh",
+            "scripts/ota-discover-gitlab.sh",
         ):
             with self.subTest(path=path):
                 self.assertIn('DRY_RUN="${DRY_RUN:-true}"', self.read(path))
