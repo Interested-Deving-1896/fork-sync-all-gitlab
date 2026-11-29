@@ -27,7 +27,7 @@ source "${SCRIPT_DIR}/gl-api.sh"
 
 : "${GITLAB_SOURCE_NS:?GITLAB_SOURCE_NS is required}"
 
-DRY_RUN="${DRY_RUN:-false}"
+DRY_RUN="${DRY_RUN:-true}"
 REPO_FILTER="${REPO_FILTER:-}"
 GITLAB_DOWNSTREAM="${GITLAB_DOWNSTREAM:-}"
 SUBGROUP_MAP="${SUBGROUP_MAP:-config/gitlab-subgroups.yml}"
