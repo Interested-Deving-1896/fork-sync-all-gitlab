@@ -144,7 +144,7 @@ for item in items:
   pushd "${tmpdir}/repo.git" >/dev/null
   # Push all refs except GitLab-only branches we want to preserve
   local push_rc=0
-  git push --quiet --force "$auth_target" \
+  git push --quiet "$auth_target" \
     'refs/heads/*:refs/heads/*' \
     'refs/tags/*:refs/tags/*' 2>/dev/null || push_rc=$?
   popd >/dev/null
