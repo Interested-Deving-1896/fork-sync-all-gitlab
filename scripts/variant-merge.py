@@ -257,7 +257,15 @@ def main():
     parser.add_argument("--direction", choices=["both", "github-to-gitlab", "gitlab-to-github"],
                         default="both")
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--apply", action="store_true", help="Apply changes; dry-run is the default")
+    parser.add_argument("--allow-github-writes", action="store_true",
+                        help="Explicitly permit writes to the GitHub variant")
     args = parser.parse_args()
+    if args.apply and args.dry_run:
+        parser.error("--apply and --dry-run cannot be used together")
+    if args.apply and args.direction in ("both", "gitlab-to-github") and not args.allow_github_writes:
+        parser.error("GitHub writes require --allow-github-writes")
+    args.dry_run = not args.apply
 
     # Resolve GitLab project ID
     encoded_project = urllib.parse.quote(args.gitlab_project, safe="")
@@ -275,16 +283,16 @@ def main():
             gh_content, gh_sha = fetch_github_file(
                 args.github_token, args.github_repo, file_path)
         except Exception as e:
-            print(f"  WARN: Cannot fetch from GitHub: {e}")
-            gh_content, gh_sha = "", ""
+            print(f"  ERROR: Cannot fetch authoritative GitHub source: {e}", file=sys.stderr)
+            sys.exit(1)
 
         try:
             gl_content, gl_exists = fetch_gitlab_file(
                 args.gitlab_token, args.gitlab_url, gl_project_id,
                 file_path, gl_default_branch)
         except Exception as e:
-            print(f"  WARN: Cannot fetch from GitLab: {e}")
-            gl_content, gl_exists = "", False
+            print(f"  ERROR: Cannot fetch GitLab target state: {e}", file=sys.stderr)
+            sys.exit(1)
 
         # ── Determine merged content ──────────────────────────────────────────
 
