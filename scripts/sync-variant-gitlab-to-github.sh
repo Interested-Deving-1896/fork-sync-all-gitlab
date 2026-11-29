@@ -2,8 +2,8 @@
 #
 # sync-variant-gitlab-to-github.sh
 #
-# Runs on the GitLab side (fork-sync-all-gitlab). Pushes union-merged registry
-# and blocklist files back to fork-sync-all on GitHub. Prose files (AGENTS.md,
+# Runs on the GitLab side (fork-sync-all-gitlab). Stages union-merged registry
+# and blocklist files as a candidate branch plus draft PR on GitHub. Prose files (AGENTS.md,
 # schema.yml, etc.) are NOT pushed back — GitHub is source of truth for those.
 #
 # Triggered by:
@@ -11,7 +11,7 @@
 #   - Hourly GitLab CI schedule (full reconciliation)
 #
 # Required env:
-#   GH_TOKEN        GitHub PAT with repo read/write scope
+#   GH_TOKEN        GitHub PAT with repo read/write scope for candidate branch and draft PR
 #   GITLAB_TOKEN    GitLab PAT with api scope (read is sufficient for this direction)
 #
 # Optional env:
