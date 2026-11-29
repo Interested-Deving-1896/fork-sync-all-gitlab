@@ -410,7 +410,7 @@ def main() -> None:
     if args.direction in ("both", "gitlab-to-github"):
         encoded_branch = urllib.parse.quote(gl_default_branch, safe="")
         branch_data = gl_get(
-            args.gitlab_token, args.gitlab_url,
+            gitlab_token, args.gitlab_url,
             f"projects/{gl_project_id}/repository/branches/{encoded_branch}",
         )
         source_sha = (
@@ -437,7 +437,7 @@ def main() -> None:
 
         try:
             gl_content, gl_exists, gl_last_commit = fetch_gitlab_file(
-                args.gitlab_token, args.gitlab_url, gl_project_id,
+                gitlab_token, args.gitlab_url, gl_project_id,
                 gitlab_path, gl_default_branch,
             )
         except Exception as exc:
@@ -475,7 +475,7 @@ def main() -> None:
                 commit_msg = f"chore: cross-variant sync {gitlab_path} [{today}] [skip ci]"
                 try:
                     gl_put_file(
-                        args.gitlab_token, args.gitlab_url, gl_project_id,
+                        gitlab_token, args.gitlab_url, gl_project_id,
                         gitlab_path, merged_b64, commit_msg,
                         gl_default_branch, exists=gl_exists,
                         last_commit_id=gl_last_commit,
@@ -490,7 +490,7 @@ def main() -> None:
     if github_candidate_files and not args.dry_run:
         try:
             result = stage_github_candidate(
-                args.github_token, args.github_repo, github_candidate_files,
+                github_token, args.github_repo, github_candidate_files,
                 gl_project.get("path_with_namespace", args.gitlab_project),
                 gl_project_id, gl_default_branch, source_sha,
             )
