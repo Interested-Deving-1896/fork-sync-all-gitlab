@@ -28,7 +28,7 @@ source "${SCRIPT_DIR}/gl-api.sh"
 REGISTRY_FILE="${REGISTRY_FILE:-config/ota-registry-gitlab.yml}"
 BLOCKLIST_FILE="${BLOCKLIST_FILE:-config/ota-blocklist-gitlab.yml}"
 SOURCE_PROJECT="${SOURCE_PROJECT:-}"
-DRY_RUN="${DRY_RUN:-false}"
+DRY_RUN="${DRY_RUN:-true}"
 
 found=0; added=0; skipped=0
 
