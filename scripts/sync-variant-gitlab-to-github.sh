@@ -53,8 +53,6 @@ echo "  Target:  ${GITHUB_REPO}"
 echo ""
 
 python3 "${SCRIPT_DIR}/variant-merge.py" \
-  --github-token   "$GH_TOKEN" \
-  --gitlab-token   "$GITLAB_TOKEN" \
   --github-repo    "$GITHUB_REPO" \
   --gitlab-project "$GITLAB_PROJECT" \
   --gitlab-url     "$GITLAB_URL" \
