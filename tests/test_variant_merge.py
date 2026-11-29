@@ -110,7 +110,7 @@ class CandidatePullRequestTests(unittest.TestCase):
             )
         self.assertEqual(result["status"], "created_draft_pr")
         self.assertTrue(put.call_args.args[2]["branch"].startswith("fsa/gitlab-candidate/"))
-        self.assertNotEqual(put.call_args.kwargs["payload"]["branch"], "main")
+        self.assertNotEqual(put.call_args.args[2]["branch"], "main")
         self.assertEqual(post.call_args.args[1], "repos/owner/repo/pulls")
         self.assertTrue(post.call_args.args[2]["draft"])
 
@@ -169,5 +169,33 @@ class CandidatePullRequestTests(unittest.TestCase):
         post.assert_not_called()
 
 
+    def test_network_failure_is_not_treated_as_missing_gitlab_file(self):
+        network_error = urllib.error.URLError("network unavailable")
+        with mock.patch.object(VM, "gl_get", side_effect=network_error):
+            with self.assertRaises(urllib.error.URLError):
+                VM.fetch_gitlab_file("t", "https://gitlab.com", 1, "a.yml", "main")
+
+
+class PartialWriteTests(unittest.TestCase):
+    def test_partial_candidate_write_does_not_create_pr(self):
+        responses = CandidatePullRequestTests().setup_candidate()
+        server_error = urllib.error.HTTPError("url", 500, "server error", {}, None)
+        with (
+            mock.patch.object(VM, "gh_get", side_effect=responses),
+            mock.patch.object(VM, "gh_post", return_value={}) as post,
+            mock.patch.object(VM, "gh_put", side_effect=[None, server_error]),
+            mock.patch.object(VM, "fetch_github_file", side_effect=[("old-a", "blob-a"), ("old-b", "blob-b")]),
+        ):
+            with self.assertRaises(urllib.error.HTTPError):
+                VM.stage_github_candidate(
+                    "token", "owner/repo",
+                    {"config/a.yml": "new-a", "config/b.yml": "new-b"},
+                    "group/project", 42, "main", "a" * 40,
+                )
+        self.assertEqual(post.call_count, 1)
+        self.assertEqual(post.call_args.args[1], "repos/owner/repo/git/refs")
+
+
 if __name__ == "__main__":
+
     unittest.main(verbosity=2)
