@@ -32,11 +32,23 @@ The goal is a single navigable OSP+OOC integration workspace with provider and o
 - Existing provider-specific and OSP/OOC workspaces remain authoritative inputs until a reviewed reconciliation is accepted.
 - Independent review is required before any merge.
 
-## Current blockers
+## Materialization implementation
 
-- The four source workspaces need their current branch heads and manifests re-resolved together.
-- Full source file and Git object materialization is still required; tree inventories alone are insufficient.
-- The cross-axis conflict matrix and automated validation suite have not yet been generated from all four inputs.
-- LFS, symlink, submodule, executable-mode, and binary handling must be verified during materialization.
+A manual GitHub Actions workflow and a standard-library Python materializer are now committed:
 
-See [the machine-readable integration manifest](integration/global-unified-root.json) for the source matrix and status.
+- `scripts/materialize_global_root.py`
+- `tests/test_materialize_global_root.py`
+- `.github/workflows/materialize-global-unified-root.yml`
+
+The workflow is deliberately manual (`workflow_dispatch`). It checks out the four immutable source commits recorded in the manifest, places each source under its own provenance namespace in `materialized/sources/`, records file modes and Git object IDs, computes SHA-256 hashes, records symlink targets and submodule gitlinks, detects Git LFS pointer files, and generates path, conflict, provenance, and validation reports. It then creates a separate generated branch and draft PR in this integration repository. It does not write to any source GitHub or GitLab project.
+
+The four source pins are recorded in `integration/global-unified-root.json`. They are the verified main-branch commits captured during the prior inventory comparison; the workflow intentionally uses those immutable commit IDs rather than floating branch names.
+
+## Remaining execution and validation gates
+
+- The workflow has been implemented but has not yet been dispatched or run from this environment.
+- Git LFS pointer files are preserved and reported; LFS payload objects are not downloaded.
+- Submodule gitlinks are recorded; submodule repositories are not recursively materialized.
+- The generated matrix and conflict report must be reviewed, then independent review and CI must pass before merge.
+
+See [the machine-readable integration manifest](integration/global-unified-root.json) for pinned source heads, implementation status, and gates.
