@@ -21,7 +21,7 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Materialize pinned source roots
+      - name: Materialize the four requested workspace branches
         run: |
           python scripts/materialize_global_root.py --workspace .
           python -m unittest discover -s tests -v
@@ -36,7 +36,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$branch"
           git add materialized/
-          git commit -m "Materialize pinned OSP/OOC GitHub and GitLab roots"
+          git commit -m "Materialize the four requested OSP/OOC workspace branches"
           git push origin "$branch"
           gh pr create --draft --repo "$GITHUB_REPOSITORY" \
             --base unified/osp-ooc-global-root --head "$branch" \
