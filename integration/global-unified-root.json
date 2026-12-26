@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0",
   "integration_id": "osp-ooc-global-unified-root",
-  "status": "materializer_implemented_pending_execution",
-  "materialization_status": "workflow_and_tests_committed; source_import_pending_workflow_run",
-  "purpose": "Top-level reconciliation workspace across GitHub/GitLab combined-root inventories and OSP/OOC provider-blended inventories.",
+  "status": "corrected_materializer_implemented_pending_execution",
+  "materialization_status": "four_requested_workspace_branch_inputs; exact heads resolved by workflow at run time",
+  "purpose": "Provenance-preserving integration of the four named workspace branches in the central integration repository.",
   "repository": "Interested-Deving-1896/fork-sync-all-gitlab",
   "branch": "unified/osp-ooc-global-root",
   "inputs": [
@@ -15,7 +15,7 @@
         "OSP",
         "OOC"
       ],
-      "head_commit": "resolve_at_materialization",
+      "head_commit": "resolve_and_record_at_materialization",
       "content_materialized": false
     },
     {
@@ -26,7 +26,7 @@
         "OSP",
         "OOC"
       ],
-      "head_commit": "resolve_at_materialization",
+      "head_commit": "resolve_and_record_at_materialization",
       "content_materialized": false
     },
     {
@@ -36,7 +36,7 @@
       "scope": [
         "OSP"
       ],
-      "head_commit": "resolve_at_materialization",
+      "head_commit": "resolve_and_record_at_materialization",
       "content_materialized": false
     },
     {
@@ -46,26 +46,26 @@
       "scope": [
         "OOC"
       ],
-      "head_commit": "resolve_at_materialization",
+      "head_commit": "resolve_and_record_at_materialization",
       "content_materialized": false
     }
   ],
   "reconciliation_policy": {
     "preserve_provenance": true,
     "silent_winner_selection": false,
-    "identical_content_deduplicate_only_if_blob_and_mode_match": true,
-    "divergent_content": "retain_namespaced_variants_until_reviewed_decision",
-    "verify_file_bytes_when_available": true,
+    "identical_content_deduplicate_only_if_content_and_mode_match": true,
+    "divergent_content": "retain namespaced variants until reviewed decision",
+    "verify_file_bytes": true,
     "preserve_executable_modes": true,
     "handle_symlinks_submodules_git_lfs_and_binaries": true
   },
   "required_outputs": [
-    "resolved-source-heads.json",
-    "path-source-matrix.json",
-    "conflicts.json",
-    "provenance-manifest.json",
-    "materialized-tree",
-    "validation-report.json"
+    "materialized/sources/<source-id>/",
+    "materialized/resolved-source-heads.json",
+    "materialized/path-source-matrix.json",
+    "materialized/conflicts.json",
+    "materialized/provenance-manifest.json",
+    "materialized/validation-report.json"
   ],
   "gates": {
     "full_source_materialization": false,
@@ -76,47 +76,18 @@
     "live_sync_authorized": false,
     "deployment_authorized": false
   },
-  "source_pins": [
-    {
-      "id": "github-osp",
-      "repository": "OpenOS-Project-OSP/fork-sync-all",
-      "ref": "main",
-      "commit": "2d1f226a8bb001a6bea83acb1664c85a15ef6ef2"
-    },
-    {
-      "id": "github-ooc",
-      "repository": "OpenOS-Project-Ecosystem-OOC/fork-sync-all",
-      "ref": "main",
-      "commit": "8f3d2e3d75cec1d6925d2b874ec8b3d4bd919262"
-    },
-    {
-      "id": "gitlab-osp",
-      "project": "openos-project/ops/fork-sync-all",
-      "project_id": "83526937",
-      "ref": "main",
-      "commit": "fde9ab930b1bb92d6b8617f72782b52f3a3afc34"
-    },
-    {
-      "id": "gitlab-ooc",
-      "project": "openos-project-ooc-ecosystem/ops/fork-sync-all",
-      "project_id": "83527873",
-      "ref": "main",
-      "commit": "2a789456d2a59381296b1acab86c0bd8bd52a44a"
-    }
-  ],
   "materializer": {
     "script": "scripts/materialize_global_root.py",
     "tests": "tests/test_materialize_global_root.py",
     "workflow": ".github/workflows/materialize-global-unified-root.yml",
     "trigger": "workflow_dispatch",
-    "output_root": "materialized/",
-    "behavior": "Clone each pinned source commit, preserve four independent provenance namespaces, archive tracked content, record blob IDs/modes/SHA-256/symlinks/gitlinks/LFS pointers, and generate path/conflict/provenance/validation reports.",
-    "limitation": "LFS pointer objects are not downloaded; gitlinks are recorded but submodule repositories are not recursively materialized. Source repositories are read-only."
+    "behavior": "Fetch the four named branches from origin, resolve exact immutable commit IDs at run time, archive each branch tree into an independent provenance namespace, compute SHA-256 hashes and generate path/conflict/provenance/validation reports.",
+    "limitations": "Git LFS payload objects are not downloaded; submodule gitlinks are recorded but submodule repositories are not recursively materialized."
   },
   "blockers": [
-    "Manual materialization workflow has been implemented but has not yet been dispatched or run.",
-    "Git LFS payloads are not downloaded; only pointer files are preserved and reported.",
-    "Submodule gitlinks are recorded but their repositories are not recursively materialized.",
+    "Workflow file is not yet on default branch, so manual workflow dispatch remains unavailable until accepted into default branch.",
+    "Materialization workflow has not yet been executed; generated source trees and reports are not yet available.",
+    "Git LFS payloads and recursive submodule materialization remain outstanding.",
     "Independent review and CI validation are required before any merge."
   ]
-}
+}\n
