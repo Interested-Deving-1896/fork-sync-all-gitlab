@@ -252,7 +252,7 @@ def main():
     parser.add_argument("--github-token", required=True)
     parser.add_argument("--gitlab-token", required=True)
     parser.add_argument("--github-repo", default="Interested-Deving-1896/fork-sync-all")
-    parser.add_argument("--gitlab-project", default="openos-project/fork-sync-all-gitlab")
+    parser.add_argument("--gitlab-project", required=True)
     parser.add_argument("--gitlab-url", default="https://gitlab.com")
     parser.add_argument("--direction", choices=["both", "github-to-gitlab", "gitlab-to-github"],
                         default="both")
