@@ -28,7 +28,7 @@ set -uo pipefail
 GITHUB_REPO="${GITHUB_REPO:-Interested-Deving-1896/fork-sync-all}"
 : "${GITLAB_PROJECT:?GITLAB_PROJECT must identify the explicitly configured GitLab target}"
 GITLAB_URL="${GITLAB_URL:-https://gitlab.com}"
-DRY_RUN="${DRY_RUN:-false}"
+DRY_RUN="${DRY_RUN:-true}"
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
@@ -41,6 +41,11 @@ echo ""
 DRY_RUN_ARGS=()
 if [[ "$DRY_RUN" == "true" ]]; then
   DRY_RUN_ARGS+=(--dry-run)
+elif [[ "${ALLOW_LIVE_WRITES:-false}" == "true" ]]; then
+  DRY_RUN_ARGS+=(--allow-live-writes)
+else
+  echo "ERROR: live provider writes require ALLOW_LIVE_WRITES=true" >&2
+  exit 2
 fi
 
 python3 "${SCRIPT_DIR}/variant-merge.py" \
