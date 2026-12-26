@@ -245,6 +245,16 @@ def merge_ota_blocklist(gh_content: str, gl_content: str) -> str:
     return result
 
 
+# ── Authorization ─────────────────────────────────────────────────────────────
+
+def require_write_authorization(dry_run: bool, allow_live_writes: bool) -> None:
+    """Refuse default-branch writes unless explicitly authorized."""
+    if not dry_run and not allow_live_writes:
+        raise PermissionError(
+            "writes are disabled; use --dry-run or explicitly pass --allow-live-writes"
+        )
+
+
 # ── Main ──────────────────────────────────────────────────────────────────────
 
 def main():
@@ -264,9 +274,10 @@ def main():
 
     # Default-deny provider writes. This script writes directly to provider
     # default branches; a non-dry-run invocation must be explicit at the CLI.
-    if not args.dry_run and not args.allow_live_writes:
-        print("ERROR: writes are disabled; use --dry-run or explicitly pass --allow-live-writes",
-              file=sys.stderr)
+    try:
+        require_write_authorization(args.dry_run, args.allow_live_writes)
+    except PermissionError as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
         sys.exit(2)
 
     # Resolve GitLab project ID
