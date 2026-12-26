@@ -11,10 +11,12 @@
 
 variables:
   GITLAB_URL: "https://gitlab.com"
-  GITLAB_NAMESPACE: "openos-project"
-  GITLAB_OWNER: "openos-project"
+  # Set these as project/group CI variables for the intended deployment.
+  # No OSP/OOC target is assumed by this standalone adapter.
+  GITLAB_NAMESPACE: ""
+  GITLAB_OWNER: ""
   GITHUB_REPO: "Interested-Deving-1896/fork-sync-all"
-  GITLAB_PROJECT: "openos-project/fork-sync-all-gitlab"
+  GITLAB_PROJECT: ""
 
 # ── Sync all forks ────────────────────────────────────────────────────────────
 
