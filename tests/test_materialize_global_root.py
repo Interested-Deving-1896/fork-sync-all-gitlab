@@ -32,10 +32,46 @@ class MaterializerTests(unittest.TestCase):
             self.assertEqual(found["normal.txt"], "100644")
             self.assertEqual(found["run.sh"], "100755")
 
-    def test_path_matrix_identity_includes_mode_and_content(self):
-        a = {"mode": "100644", "kind": "file", "sha256": "abc", "target": None}
-        b = {"mode": "100755", "kind": "file", "sha256": "abc", "target": None}
-        self.assertNotEqual(tuple(a.values()), tuple(b.values()))
+    def test_path_matrix_compares_file_bytes_and_modes_not_blob_ids(self):
+        sources = [
+            {"source_id": "a", "branch": "a", "entries": [
+                {"path": "tool.sh", "mode": "100644", "kind": "file",
+                 "git_object_id": "blob-a", "sha256": "same-bytes"}]},
+            {"source_id": "b", "branch": "b", "entries": [
+                {"path": "tool.sh", "mode": "100755", "kind": "file",
+                 "git_object_id": "blob-b", "sha256": "same-bytes"}]},
+        ]
+        matrix, conflicts = MODULE.build_path_matrix(sources)
+        self.assertEqual(len(matrix), 1)
+        self.assertEqual(matrix[0]["classification"], "divergent")
+        self.assertEqual(len(conflicts), 1)
+
+    def test_path_matrix_detects_gitlink_commit_divergence(self):
+        sources = [
+            {"source_id": "a", "branch": "a", "entries": [
+                {"path": "vendor/lib", "mode": "160000", "kind": "gitlink",
+                 "git_object_id": "commit-a"}]},
+            {"source_id": "b", "branch": "b", "entries": [
+                {"path": "vendor/lib", "mode": "160000", "kind": "gitlink",
+                 "git_object_id": "commit-b"}]},
+        ]
+        matrix, conflicts = MODULE.build_path_matrix(sources)
+        self.assertEqual(matrix[0]["classification"], "divergent")
+        self.assertEqual(matrix[0]["variants"][0]["kind"], "gitlink")
+        self.assertEqual(len(conflicts), 1)
+
+    def test_identical_gitlink_commits_are_not_reported_as_conflicts(self):
+        sources = [
+            {"source_id": "a", "branch": "a", "entries": [
+                {"path": "vendor/lib", "mode": "160000", "kind": "gitlink",
+                 "git_object_id": "same-commit"}]},
+            {"source_id": "b", "branch": "b", "entries": [
+                {"path": "vendor/lib", "mode": "160000", "kind": "gitlink",
+                 "git_object_id": "same-commit"}]},
+        ]
+        matrix, conflicts = MODULE.build_path_matrix(sources)
+        self.assertEqual(matrix[0]["classification"], "identical-by-bytes-and-mode")
+        self.assertEqual(conflicts, [])
 
 if __name__ == "__main__":
     unittest.main()
