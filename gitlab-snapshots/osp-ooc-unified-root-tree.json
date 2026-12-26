@@ -11,7 +11,23 @@
     "identical_entries": 1976,
     "divergent_entries": 14,
     "osp_only_paths": 0,
-    "ooc_only_paths": 0
+    "ooc_only_paths": 0,
+    "differing_paths": [
+      ".github",
+      ".github/workflows",
+      "scripts",
+      ".github/workflows/critical-deploy-gitlab.yml",
+      ".github/workflows/setup-gitlab-schedules.yml",
+      ".gitlab-ci.yml",
+      "README.md",
+      "scripts/branch-name-conv.sh",
+      "scripts/critical-deploy-gitlab.sh",
+      "scripts/org-storage-maintenance.sh",
+      "scripts/provision-maintenance.sh",
+      "scripts/setup-osp-mirrors.sh",
+      "scripts/sync-from-gitlab.sh",
+      "scripts/sync-pieroproietti-forks.sh"
+    ]
   },
   "sources": [
     {
@@ -231,7 +247,19 @@
         "osp-ops",
         "ooc-ops"
       ],
-      "equivalence": "identical-in-both-source-snapshots"
+      "equivalence": "differs-between-source-snapshots",
+      "variants": {
+        "osp": {
+          "type": "tree",
+          "mode": "040000",
+          "gitlab_object_id": "af44928a8c2f944020319ce66bad783203739dc4"
+        },
+        "ooc": {
+          "type": "tree",
+          "mode": "040000",
+          "gitlab_object_id": "3c10127d372fae6737a27c191e7938eecb3bc4ba"
+        }
+      }
     },
     {
       "path": ".github/ISSUE_TEMPLATE",
@@ -253,7 +281,19 @@
         "osp-ops",
         "ooc-ops"
       ],
-      "equivalence": "identical-in-both-source-snapshots"
+      "equivalence": "differs-between-source-snapshots",
+      "variants": {
+        "osp": {
+          "type": "tree",
+          "mode": "040000",
+          "gitlab_object_id": "c13ed156eeb47fcdaf732e22df9e71259144a671"
+        },
+        "ooc": {
+          "type": "tree",
+          "mode": "040000",
+          "gitlab_object_id": "97f91a60050c6fc5359c2fc31507916907d37bd4"
+        }
+      }
     },
     {
       "path": ".gitlab",
@@ -1705,7 +1745,19 @@
         "osp-ops",
         "ooc-ops"
       ],
-      "equivalence": "identical-in-both-source-snapshots"
+      "equivalence": "differs-between-source-snapshots",
+      "variants": {
+        "osp": {
+          "type": "tree",
+          "mode": "040000",
+          "gitlab_object_id": "87efb00c6fb239bd373c17e203a9ccefab06c8c1"
+        },
+        "ooc": {
+          "type": "tree",
+          "mode": "040000",
+          "gitlab_object_id": "d6fbed81ca8f3a23252cc360ba5a8d8ef574ec4a"
+        }
+      }
     },
     {
       "path": "scripts/eco",
@@ -4796,7 +4848,19 @@
         "osp-ops",
         "ooc-ops"
       ],
-      "equivalence": "identical-in-both-source-snapshots"
+      "equivalence": "differs-between-source-snapshots",
+      "variants": {
+        "osp": {
+          "type": "blob",
+          "mode": "100644",
+          "gitlab_object_id": "fa261bbe2eaf3305141498148b8d04e80ad9e26b"
+        },
+        "ooc": {
+          "type": "blob",
+          "mode": "100644",
+          "gitlab_object_id": "56245dfef43204d65d14562c82e76dfe941beb0d"
+        }
+      }
     },
     {
       "path": ".github/workflows/critical-deploy-stub.yml",
@@ -5885,7 +5949,19 @@
         "osp-ops",
         "ooc-ops"
       ],
-      "equivalence": "identical-in-both-source-snapshots"
+      "equivalence": "differs-between-source-snapshots",
+      "variants": {
+        "osp": {
+          "type": "blob",
+          "mode": "100644",
+          "gitlab_object_id": "4236193f92c5b20e1e2bd4ff26ff95527d8ae867"
+        },
+        "ooc": {
+          "type": "blob",
+          "mode": "100644",
+          "gitlab_object_id": "bd10c68e1c98bcde88faf30e7e4cac6006cc2214"
+        }
+      }
     },
     {
       "path": ".github/workflows/setup-osp-mirrors.yml",
@@ -6501,7 +6577,19 @@
         "osp-ops",
         "ooc-ops"
       ],
-      "equivalence": "identical-in-both-source-snapshots"
+      "equivalence": "differs-between-source-snapshots",
+      "variants": {
+        "osp": {
+          "type": "blob",
+          "mode": "100644",
+          "gitlab_object_id": "cec131e55812faa52f8c20d3900ae827f4bd39cd"
+        },
+        "ooc": {
+          "type": "blob",
+          "mode": "100644",
+          "gitlab_object_id": "27d29f41f77fca1424a3c8924a440cf93bee82d7"
+        }
+      }
     },
     {
       "path": ".gitlab/merge_request_templates/Default.md",
@@ -7095,7 +7183,19 @@
         "osp-ops",
         "ooc-ops"
       ],
-      "equivalence": "identical-in-both-source-snapshots"
+      "equivalence": "differs-between-source-snapshots",
+      "variants": {
+        "osp": {
+          "type": "blob",
+          "mode": "100644",
+          "gitlab_object_id": "043abfd70d3333fff4a16dcf95ac60a142432e97"
+        },
+        "ooc": {
+          "type": "blob",
+          "mode": "100644",
+          "gitlab_object_id": "2346646f3e68b4bd2ee55c896486d2eeeadbb59a"
+        }
+      }
     },
     {
       "path": "assets/brand/README.md",
@@ -9680,7 +9780,19 @@
         "osp-ops",
         "ooc-ops"
       ],
-      "equivalence": "identical-in-both-source-snapshots"
+      "equivalence": "differs-between-source-snapshots",
+      "variants": {
+        "osp": {
+          "type": "blob",
+          "mode": "100755",
+          "gitlab_object_id": "1559b4a872f0062cd28cc8af3cbb5f2157027e64"
+        },
+        "ooc": {
+          "type": "blob",
+          "mode": "100755",
+          "gitlab_object_id": "82df5d52a63e1291ed782622b48a6c3728679b4d"
+        }
+      }
     },
     {
       "path": "scripts/branch-topology.py",
@@ -9911,7 +10023,19 @@
         "osp-ops",
         "ooc-ops"
       ],
-      "equivalence": "identical-in-both-source-snapshots"
+      "equivalence": "differs-between-source-snapshots",
+      "variants": {
+        "osp": {
+          "type": "blob",
+          "mode": "100755",
+          "gitlab_object_id": "0a1678e016e950172f11a9bd317b46b06d27937c"
+        },
+        "ooc": {
+          "type": "blob",
+          "mode": "100755",
+          "gitlab_object_id": "f3ad3234803c3d40eb965bb9f0573167b5e435b4"
+        }
+      }
     },
     {
       "path": "scripts/critical-deploy-stub.sh",
@@ -10901,7 +11025,19 @@
         "osp-ops",
         "ooc-ops"
       ],
-      "equivalence": "identical-in-both-source-snapshots"
+      "equivalence": "differs-between-source-snapshots",
+      "variants": {
+        "osp": {
+          "type": "blob",
+          "mode": "100755",
+          "gitlab_object_id": "7945b9368136f9c6cc9644d11dd1073e883704cf"
+        },
+        "ooc": {
+          "type": "blob",
+          "mode": "100755",
+          "gitlab_object_id": "5dc3daebeed3c6e6acbd6e0cdf533886685b0f6f"
+        }
+      }
     },
     {
       "path": "scripts/ota-deliver.sh",
@@ -11066,7 +11202,19 @@
         "osp-ops",
         "ooc-ops"
       ],
-      "equivalence": "identical-in-both-source-snapshots"
+      "equivalence": "differs-between-source-snapshots",
+      "variants": {
+        "osp": {
+          "type": "blob",
+          "mode": "100755",
+          "gitlab_object_id": "666c2547f278629ce40985e686c9337c3694ae79"
+        },
+        "ooc": {
+          "type": "blob",
+          "mode": "100755",
+          "gitlab_object_id": "23618e04870cd63f3842beea50557c9020df3bc0"
+        }
+      }
     },
     {
       "path": "scripts/push-kernel-content.sh",
@@ -11407,7 +11555,19 @@
         "osp-ops",
         "ooc-ops"
       ],
-      "equivalence": "identical-in-both-source-snapshots"
+      "equivalence": "differs-between-source-snapshots",
+      "variants": {
+        "osp": {
+          "type": "blob",
+          "mode": "100755",
+          "gitlab_object_id": "bd4ad2f899e88ef44a5b00205e032cc7d31c6b0a"
+        },
+        "ooc": {
+          "type": "blob",
+          "mode": "100755",
+          "gitlab_object_id": "f5fc450db0cc6d87021186b018f1864e103788f1"
+        }
+      }
     },
     {
       "path": "scripts/shallow-reclone-gl.sh",
@@ -11506,7 +11666,19 @@
         "osp-ops",
         "ooc-ops"
       ],
-      "equivalence": "identical-in-both-source-snapshots"
+      "equivalence": "differs-between-source-snapshots",
+      "variants": {
+        "osp": {
+          "type": "blob",
+          "mode": "100755",
+          "gitlab_object_id": "99188cb03352bb743d683c8c06a4ffddefc4bb53"
+        },
+        "ooc": {
+          "type": "blob",
+          "mode": "100755",
+          "gitlab_object_id": "7d4e0792b137f6d9141652c2730348d4f4a7c78a"
+        }
+      }
     },
     {
       "path": "scripts/sync-fsa-forks.sh",
@@ -11572,7 +11744,19 @@
         "osp-ops",
         "ooc-ops"
       ],
-      "equivalence": "identical-in-both-source-snapshots"
+      "equivalence": "differs-between-source-snapshots",
+      "variants": {
+        "osp": {
+          "type": "blob",
+          "mode": "100755",
+          "gitlab_object_id": "a5ad5e1335c8f55144b63c282d69c3f1abf0abb4"
+        },
+        "ooc": {
+          "type": "blob",
+          "mode": "100755",
+          "gitlab_object_id": "3df680a7b455e9a5a3c2c65c8e7c818f921a6ea4"
+        }
+      }
     },
     {
       "path": "scripts/sync-pieroproietti-gl-forks.sh",
