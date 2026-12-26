@@ -46,7 +46,7 @@ The four source pins are recorded in `integration/global-unified-root.json`. The
 
 ## Remaining execution and validation gates
 
-- The workflow has been implemented but has not yet been dispatched or run from this environment.
+- The workflow has been implemented but has not yet been dispatched or run from this environment. GitHub exposes `workflow_dispatch` only after the workflow file is present on the repository's default branch; therefore this draft must pass independent review and be accepted before the manual materialization run can be launched. No merge was performed here.
 - Git LFS pointer files are preserved and reported; LFS payload objects are not downloaded.
 - Submodule gitlinks are recorded; submodule repositories are not recursively materialized.
 - The generated matrix and conflict report must be reviewed, then independent review and CI must pass before merge.
