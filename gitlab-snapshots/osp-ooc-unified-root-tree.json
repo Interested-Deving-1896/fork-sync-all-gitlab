@@ -8,8 +8,8 @@
     "osp_entries": 1990,
     "ooc_entries": 1990,
     "shared_paths": 1990,
-    "identical_entries": 0,
-    "divergent_entries": "not fully identical",
+    "identical_entries": 1976,
+    "divergent_entries": 14,
     "osp_only_paths": 0,
     "ooc_only_paths": 0
   },
