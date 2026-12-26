@@ -75,6 +75,31 @@ def clone(url: str, dest: Path, env: dict[str, str]) -> None:
     run_git(["clone", "--quiet", "--depth=1", "--", url, str(dest)], env=env)
 
 
+def configure_git_auth(env: dict[str, str], target_url: str,
+                       gitlab_token: str, github_token: str) -> dict[str, str]:
+    """Attach credentials only to the host that owns each remote."""
+    for key in list(env):
+        if key == "GIT_CONFIG_COUNT" or key.startswith("GIT_CONFIG_KEY_") or key.startswith("GIT_CONFIG_VALUE_"):
+            env.pop(key, None)
+    headers: list[tuple[str, str]] = []
+    target_parts = urlsplit(target_url)
+    if gitlab_token and target_parts.scheme in ("http", "https") and target_parts.netloc:
+        target_prefix = f"{target_parts.scheme}://{target_parts.netloc}/"
+        headers.append((f"http.{target_prefix}.extraheader",
+                        "Authorization: Basic " +
+                        base64.b64encode(f"oauth2:{gitlab_token}".encode()).decode()))
+    if github_token:
+        headers.append(("http.https://github.com/.extraheader",
+                        "Authorization: Basic " +
+                        base64.b64encode(f"x-access-token:{github_token}".encode()).decode()))
+    if headers:
+        env["GIT_CONFIG_COUNT"] = str(len(headers))
+        for i, (key, value) in enumerate(headers):
+            env[f"GIT_CONFIG_KEY_{i}"] = key
+            env[f"GIT_CONFIG_VALUE_{i}"] = value
+    return env
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--full", action="store_true")
@@ -98,30 +123,7 @@ def main() -> int:
     payload.mkdir(parents=True, exist_ok=True)
     manifest = Path(args.manifest_file)
 
-    env = os.environ.copy()
-    # Keep credentials out of clone URLs and process arguments. Scope each
-    # Authorization header to its provider host; never use global
-    # http.extraheader, which could disclose the GitLab token to GitHub.
-    for key in list(env):
-        if key == "GIT_CONFIG_COUNT" or key.startswith("GIT_CONFIG_KEY_") or key.startswith("GIT_CONFIG_VALUE_"):
-            env.pop(key, None)
-    headers: list[tuple[str, str]] = []
-    target_parts = urlsplit(target_url)
-    if token and target_parts.scheme in ("http", "https") and target_parts.netloc:
-        target_prefix = f"{target_parts.scheme}://{target_parts.netloc}/"
-        headers.append((f"http.{target_prefix}.extraheader",
-                        "Authorization: Basic " +
-                        base64.b64encode(f"oauth2:{token}".encode()).decode()))
-    gh_token = env.get("GH_TOKEN", "")
-    if gh_token:
-        headers.append(("http.https://github.com/.extraheader",
-                        "Authorization: Basic " +
-                        base64.b64encode(f"x-access-token:{gh_token}".encode()).decode()))
-    if headers:
-        env["GIT_CONFIG_COUNT"] = str(len(headers))
-        for i, (key, value) in enumerate(headers):
-            env[f"GIT_CONFIG_KEY_{i}"] = key
-            env[f"GIT_CONFIG_VALUE_{i}"] = value
+    env = configure_git_auth(os.environ.copy(), target_url, token, os.environ.get("GH_TOKEN", ""))
 
     with tempfile.TemporaryDirectory(prefix="fsa-gitlab-ota-") as tmp:
         root = Path(tmp)
