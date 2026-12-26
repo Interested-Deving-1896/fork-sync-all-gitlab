@@ -25,6 +25,13 @@ def git_entries(repo, commit):
             entries.append((path.decode("utf-8", "surrogateescape"), mode, kind, oid))
     return entries
 
+
+def verify_blob_content(repo, oid, data):
+    """Verify extracted bytes against the immutable Git blob object."""
+    expected = run(["git", "cat-file", "blob", oid], repo).stdout
+    if data != expected:
+        raise RuntimeError(f"materialized blob content does not match Git object {oid}")
+
 def materialize(source_id, branch, repo, workspace):
     ref = f"refs/remotes/origin/{branch}"
     run(["git", "fetch", "--no-tags", "origin", f"+refs/heads/{branch}:{ref}"], repo)
@@ -50,11 +57,16 @@ def materialize(source_id, branch, repo, workspace):
         target = dest / path
         record = {"path": path, "mode": mode, "git_object_type": kind, "git_object_id": oid}
         if target.is_symlink():
-            record.update({"kind": "symlink", "target": os.readlink(target)})
+            link_target = os.readlink(target)
+            verify_blob_content(repo, oid, os.fsencode(link_target))
+            record.update({"kind": "symlink", "target": link_target,
+                           "blob_content_verified": True})
         elif target.is_file():
             data = target.read_bytes()
+            verify_blob_content(repo, oid, data)
             digest = hashlib.sha256(data).hexdigest()
-            record.update({"kind": "file", "size": len(data), "sha256": digest})
+            record.update({"kind": "file", "size": len(data), "sha256": digest,
+                           "blob_content_verified": True})
             if data.startswith(b"version https://git-lfs.github.com/spec/v1\n"):
                 lfs.append({"path": path, "pointer_sha256": digest})
         else:
@@ -112,8 +124,9 @@ def main():
         "gitlink_count": sum(len(s["gitlinks"]) for s in sources),
         "lfs_pointer_count": sum(len(s["lfs_pointers"]) for s in sources),
         "validation": {"branch_refs_fetched": True, "commit_ids_resolved_at_run_time": True,
-                       "archive_paths_verified": True, "content_sha256_computed": True,
-                       "modes_recorded": True, "symlink_targets_recorded": True,
+                       "archive_paths_verified": True, "git_blob_content_verified": True,
+                       "content_sha256_computed": True, "modes_recorded": True,
+                       "symlink_targets_recorded": True,
                        "gitlinks_recorded": True, "lfs_objects_downloaded": False}}
     (output / "resolved-source-heads.json").write_text(json.dumps(summary, indent=2) + "\n")
     (output / "path-source-matrix.json").write_text(json.dumps(matrix, indent=2) + "\n")
