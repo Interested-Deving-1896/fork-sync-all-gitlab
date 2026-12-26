@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "integration_id": "osp-ooc-global-unified-root",
+  "status": "scaffold_only",
+  "materialization_status": "not_materialized",
+  "purpose": "Top-level reconciliation workspace across GitHub/GitLab combined-root inventories and OSP/OOC provider-blended inventories.",
+  "repository": "Interested-Deving-1896/fork-sync-all-gitlab",
+  "branch": "unified/osp-ooc-global-root",
+  "inputs": [
+    {
+      "id": "github_combined",
+      "branch": "github/osp-ooc-unified-root",
+      "provider": "github",
+      "scope": [
+        "OSP",
+        "OOC"
+      ],
+      "head_commit": "resolve_at_materialization",
+      "content_materialized": false
+    },
+    {
+      "id": "gitlab_combined",
+      "branch": "gitlab/osp-ooc-unified-root",
+      "provider": "gitlab",
+      "scope": [
+        "OSP",
+        "OOC"
+      ],
+      "head_commit": "resolve_at_materialization",
+      "content_materialized": false
+    },
+    {
+      "id": "osp_provider_blend",
+      "branch": "unified/osp-ops-root",
+      "provider": "cross-provider",
+      "scope": [
+        "OSP"
+      ],
+      "head_commit": "resolve_at_materialization",
+      "content_materialized": false
+    },
+    {
+      "id": "ooc_provider_blend",
+      "branch": "unified/ooc-ops-root",
+      "provider": "cross-provider",
+      "scope": [
+        "OOC"
+      ],
+      "head_commit": "resolve_at_materialization",
+      "content_materialized": false
+    }
+  ],
+  "reconciliation_policy": {
+    "preserve_provenance": true,
+    "silent_winner_selection": false,
+    "identical_content_deduplicate_only_if_blob_and_mode_match": true,
+    "divergent_content": "retain_namespaced_variants_until_reviewed_decision",
+    "verify_file_bytes_when_available": true,
+    "preserve_executable_modes": true,
+    "handle_symlinks_submodules_git_lfs_and_binaries": true
+  },
+  "required_outputs": [
+    "resolved-source-heads.json",
+    "path-source-matrix.json",
+    "conflicts.json",
+    "provenance-manifest.json",
+    "materialized-tree",
+    "validation-report.json"
+  ],
+  "gates": {
+    "full_source_materialization": false,
+    "cross_axis_reconciliation": false,
+    "automated_validation": false,
+    "independent_review": false,
+    "merge_authorized": false,
+    "live_sync_authorized": false,
+    "deployment_authorized": false
+  }
+}
