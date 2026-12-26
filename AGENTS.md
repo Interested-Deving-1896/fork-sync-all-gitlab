@@ -70,7 +70,7 @@ All scripts are plug-and-play via env vars — no hardcoded namespaces:
 | `GITLAB_DOWNSTREAM` | — | Space-separated downstream namespaces |
 | `GH_TOKEN` | — | GitHub PAT (cross-variant sync only) |
 | `GITHUB_REPO` | `Interested-Deving-1896/fork-sync-all` | GitHub variant repo |
-| `GITLAB_PROJECT` | `openos-project/fork-sync-all-gitlab` | This repo's path |
+| `GITLAB_PROJECT` | required; no default | Explicit GitLab deployment target path (OSP/OOC must be configured separately) |
 
 ## Cross-variant sync
 
