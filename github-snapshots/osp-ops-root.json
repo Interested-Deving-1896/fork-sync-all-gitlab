@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "snapshot_kind": "github-source-repository-reference",
+  "status": "branch-created; source-tree-materialization-pending",
+  "source": {
+    "repository": "OpenOS-Project-OSP/fork-sync-all",
+    "url": "https://github.com/OpenOS-Project-OSP/fork-sync-all",
+    "repository_id": "1273838939",
+    "default_branch": "main",
+    "visibility": "public",
+    "repository_size_kib": 160821
+  },
+  "integration_repository": "Interested-Deving-1896/fork-sync-all-gitlab",
+  "integration_branch": "github/osp-ops-root",
+  "baseline": "Branch was created from the integration repository's main branch. It is not yet a Git-object/content snapshot of the source repository.",
+  "materialization": {
+    "source_commit_sha": null,
+    "tree_inventory": null,
+    "file_contents_copied": false,
+    "git_objects_preserved": false
+  },
+  "safety": {
+    "source_repository_modified": false,
+    "merge_performed": false,
+    "default_branch_changed": false,
+    "live_sync_performed": false
+  },
+  "next_steps": [
+    "Capture the source main commit SHA and complete recursive tree inventory.",
+    "Materialize source blobs and executable modes without flattening or silently resolving conflicts.",
+    "Verify file counts, blob hashes, modes, symlinks, and LFS pointers against the source commit.",
+    "Open a reviewable integration PR after content verification."
+  ]
+}
