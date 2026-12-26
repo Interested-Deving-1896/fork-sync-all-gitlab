@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Offline integration tests for the GitLab OTA payload builder."""
+import base64
+import importlib.util
 import os
 from pathlib import Path
 import subprocess
@@ -8,6 +10,9 @@ import tempfile
 import unittest
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "ota-payload-build-gitlab.py"
+SPEC = importlib.util.spec_from_file_location("ota_payload_builder", SCRIPT)
+BUILDER = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(BUILDER)
 
 
 def git(repo: Path, *args: str) -> None:
@@ -85,6 +90,22 @@ class GitLabOtaBuilderTests(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertFalse((payload / ".github/workflows/managed.yml").exists())
             self.assertTrue((payload / ".github/workflows/custom.yml").exists())
+
+    def test_credentials_are_scoped_to_their_provider_hosts(self):
+        env = BUILDER.configure_git_auth(
+            {}, "https://gitlab.example/group/project.git", "gitlab-secret", "github-secret"
+        )
+        keys = [env[f"GIT_CONFIG_KEY_{i}"] for i in range(int(env["GIT_CONFIG_COUNT"]))]
+        values = [env[f"GIT_CONFIG_VALUE_{i}"] for i in range(int(env["GIT_CONFIG_COUNT"]))]
+        self.assertIn("http.https://gitlab.example/.extraheader", keys)
+        self.assertIn("http.https://github.com/.extraheader", keys)
+        self.assertNotIn("http.extraheader", keys)
+        decoded = [base64.b64decode(v.split("Basic ", 1)[1]).decode() for v in values]
+        self.assertIn("oauth2:gitlab-secret", decoded)
+        self.assertIn("x-access-token:github-secret", decoded)
+        self.assertNotIn("oauth2:gitlab-secret", [
+            value for key, value in zip(keys, decoded) if "github.com" in key
+        ])
 
     def test_missing_upstream_fails_closed(self):
         with tempfile.TemporaryDirectory() as tmp:
