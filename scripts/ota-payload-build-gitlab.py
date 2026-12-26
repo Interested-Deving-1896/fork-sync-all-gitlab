@@ -50,7 +50,7 @@ def read_simple_list(text: str, key: str) -> list[str]:
 
 
 def scalar(text: str, key: str) -> str:
-    match = re.search(rf"(?m)^\s*{re.escape(key)}\s*:\s*['\"]?([^\n#'\"]+)['\"]?\s*(?:#.*)?$", text)
+    match = re.search(rf"(?m)^[ \t]*{re.escape(key)}[ \t]*:[ \t]*['\"]?([^\n#'\"]*)['\"]?[ \t]*(?:#.*)?$", text)
     return match.group(1).strip() if match else ""
 
 
