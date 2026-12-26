@@ -32,13 +32,14 @@
     "symlinks_executable_modes_lfs": "preserve and verify"
   },
   "materialization": {
-    "osp_source_commit_sha": null,
-    "ooc_source_commit_sha": null,
+    "osp_source_commit_sha": "2d1f226a8bb001a6bea83acb1664c85a15ef6ef2",
+    "ooc_source_commit_sha": "8f3d2e3d75cec1d6925d2b874ec8b3d4bd919262",
     "recursive_tree_inventory_complete": false,
     "source_file_contents_copied": false,
     "git_objects_preserved": false,
     "blob_hashes_verified": false,
-    "modes_symlinks_lfs_verified": false
+    "modes_symlinks_lfs_verified": false,
+    "source_commit_capture": "latest commit returned by GitHub commit search and independently fetched/verified; source refs not yet queried through a branch-head/tree endpoint"
   },
   "safety": {
     "source_repositories_modified": false,
