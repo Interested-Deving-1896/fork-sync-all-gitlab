@@ -100,7 +100,7 @@ ota-deliver:
       export OTA_VERSION
       bash scripts/ota-deliver-gitlab.sh
   variables:
-    DRY_RUN: "${DRY_RUN:-false}"
+    DRY_RUN: "true"
   timeout: 2h
 
 # ── OTA discover ──────────────────────────────────────────────────────────────
