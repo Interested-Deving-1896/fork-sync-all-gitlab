@@ -9,6 +9,7 @@ pushes, creates branches, or calls provider write APIs.
 from __future__ import annotations
 
 import argparse
+import base64
 import fnmatch
 import os
 from pathlib import Path, PurePosixPath
@@ -17,6 +18,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from urllib.parse import urlsplit
 
 
 def run_git(args: list[str], *, env: dict[str, str], cwd: Path | None = None) -> str:
@@ -97,17 +99,23 @@ def main() -> int:
     manifest = Path(args.manifest_file)
 
     env = os.environ.copy()
-    # Keep credentials out of clone URL and process arguments. Git reads these
-    # ephemeral headers from its environment for the duration of each command.
+    # Keep credentials out of clone URLs and process arguments. Scope each
+    # Authorization header to its provider host; never use global
+    # http.extraheader, which could disclose the GitLab token to GitHub.
+    for key in list(env):
+        if key == "GIT_CONFIG_COUNT" or key.startswith("GIT_CONFIG_KEY_") or key.startswith("GIT_CONFIG_VALUE_"):
+            env.pop(key, None)
     headers: list[tuple[str, str]] = []
-    if token:
-        import base64
-        headers.append(("http.extraheader", "Authorization: Basic " +
+    target_parts = urlsplit(target_url)
+    if token and target_parts.scheme in ("http", "https") and target_parts.netloc:
+        target_prefix = f"{target_parts.scheme}://{target_parts.netloc}/"
+        headers.append((f"http.{target_prefix}.extraheader",
+                        "Authorization: Basic " +
                         base64.b64encode(f"oauth2:{token}".encode()).decode()))
     gh_token = env.get("GH_TOKEN", "")
     if gh_token:
-        import base64
-        headers.append(("http.https://github.com/.extraheader", "Authorization: Basic " +
+        headers.append(("http.https://github.com/.extraheader",
+                        "Authorization: Basic " +
                         base64.b64encode(f"x-access-token:{gh_token}".encode()).decode()))
     if headers:
         env["GIT_CONFIG_COUNT"] = str(len(headers))
