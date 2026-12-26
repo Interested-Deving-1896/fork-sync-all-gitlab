@@ -30,16 +30,17 @@ class GitLabOtaBuilderTests(unittest.TestCase):
         git(repo, "commit", "-qm", "fixture")
         return repo
 
-    def run_builder(self, target: Path, upstream: Path, payload: Path,
+    def run_builder(self, target: Path, upstream: Path | None, payload: Path,
                     manifest: Path) -> subprocess.CompletedProcess:
         env = os.environ.copy()
         env.pop("GIT_CONFIG_COUNT", None)
-        return subprocess.run(
-            [sys.executable, str(SCRIPT), "--full",
-             "--target-url", str(target), "--upstream-url", str(upstream),
-             "--payload-dir", str(payload), "--manifest-file", str(manifest)],
-            env=env, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-        )
+        command = [sys.executable, str(SCRIPT), "--full",
+                   "--target-url", str(target),
+                   "--payload-dir", str(payload), "--manifest-file", str(manifest)]
+        if upstream is not None:
+            command.extend(["--upstream-url", str(upstream)])
+        return subprocess.run(command, env=env, text=True,
+                              stdout=subprocess.PIPE, stderr=subprocess.PIPE)
 
     def test_payload_contains_differences_and_changed_list_in_preview_mode(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -94,7 +95,7 @@ class GitLabOtaBuilderTests(unittest.TestCase):
             git(target, "rm", ".ota/config.yml") if (target / ".ota/config.yml").exists() else None
             manifest = root / "manifest.yml"
             manifest.write_text("")
-            result = self.run_builder(target, upstream, root / "payload", manifest)
+            result = self.run_builder(target, None, root / "payload", manifest)
             self.assertNotEqual(result.returncode, 0)
             self.assertIn("No upstream configured", result.stderr)
 
