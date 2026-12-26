@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "snapshot_kind": "github-gitlab-osp-unified-integration-workspace",
+  "status": "workspace-created; provider-content-materialization-and-verification-pending",
+  "integration_repository": "Interested-Deving-1896/fork-sync-all-gitlab",
+  "integration_branch": "unified/osp-ops-root",
+  "sources": {
+    "github": {
+      "repository": "OpenOS-Project-OSP/fork-sync-all",
+      "repository_id": "1273838939",
+      "default_branch": "main",
+      "workspace_branch": "github/osp-ops-root",
+      "workspace_manifest": "github-snapshots/osp-ops-root.json",
+      "latest_commit_search_ref": "2d1f226a8bb001a6bea83acb1664c85a15ef6ef2",
+      "head_verification": "Prior commit-search result only; exact current main head and recursive tree were not independently queried."
+    },
+    "gitlab": {
+      "project": "openos-project/ops/fork-sync-all",
+      "project_id": "83526937",
+      "ref": "main",
+      "commit_sha": "fde9ab930b1bb92d6b8617f72782b52f3a3afc34",
+      "workspace_branch": "gitlab/osp-ops-root",
+      "inventory_path": "gitlab-snapshots/osp-ops-root-tree.json",
+      "inventory_counts": {
+        "entries": 1990,
+        "files": 1641,
+        "directories": 349
+      }
+    }
+  },
+  "reconciliation": {
+    "policy": "Keep provider provenance. Deduplicate only after content and mode equality is verified. Preserve GitHub and GitLab variants for divergent paths. Never silently choose a provider winner.",
+    "required_metadata": [
+      "source provider",
+      "source repository/project",
+      "source ref and commit SHA",
+      "path",
+      "object type",
+      "file mode",
+      "blob hash",
+      "symlink target or LFS pointer metadata where applicable"
+    ]
+  },
+  "materialization": {
+    "github_tree_inventory_copied": false,
+    "github_file_contents_copied": false,
+    "gitlab_inventory_embedded": false,
+    "gitlab_file_contents_copied": false,
+    "git_objects_preserved": false,
+    "content_hash_and_mode_verification": false
+  },
+  "blockers": [
+    "The GitHub source workspaces currently contain provenance manifests rather than source Git objects or file contents.",
+    "The GitLab workspace contains a recursive tree inventory, but the inventory does not itself contain blob contents.",
+    "GitHub source exact branch-head/tree export and cross-provider blob materialization are still required."
+  ],
+  "safety": {
+    "source_repositories_modified": false,
+    "source_workspace_branches_modified": false,
+    "merge_performed": false,
+    "default_branch_changed": false,
+    "live_sync_performed": false,
+    "deploy_or_release_performed": false
+  },
+  "next_steps": [
+    "Resolve and record exact GitHub and GitLab branch-head commit SHAs.",
+    "Export both recursive trees and all blobs while preserving modes, symlinks, submodules and LFS pointers.",
+    "Compare paths and blob hashes; retain explicit provider variants for every divergence.",
+    "Run offline validation and CI; obtain independent review; then open a draft integration PR."
+  ]
+}
