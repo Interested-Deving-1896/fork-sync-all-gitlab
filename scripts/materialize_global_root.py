@@ -18,9 +18,9 @@ def run(args, cwd=None):
 def git_entries(repo, commit):
     raw = run(["git", "ls-tree", "-r", "-z", "--full-tree", commit], repo).stdout
     entries = []
-    for item in raw.split(b"\\0"):
+    for item in raw.split(b"\0"):
         if item:
-            meta, path = item.split(b"\\t", 1)
+            meta, path = item.split(b"\t", 1)
             mode, kind, oid = meta.decode().split()
             entries.append((path.decode("utf-8", "surrogateescape"), mode, kind, oid))
     return entries
@@ -52,7 +52,7 @@ def materialize(source_id, branch, repo, workspace):
             data = target.read_bytes()
             digest = hashlib.sha256(data).hexdigest()
             record.update({"kind": "file", "size": len(data), "sha256": digest})
-            if data.startswith(b"version https://git-lfs.github.com/spec/v1\\n"):
+            if data.startswith(b"version https://git-lfs.github.com/spec/v1\n"):
                 lfs.append({"path": path, "pointer_sha256": digest})
         else:
             raise RuntimeError(f"{source_id}: missing materialized path {path}")
@@ -102,16 +102,16 @@ def main():
                        "archive_paths_verified": True, "content_sha256_computed": True,
                        "modes_recorded": True, "symlink_targets_recorded": True,
                        "gitlinks_recorded": True, "lfs_objects_downloaded": False}}
-    (output / "resolved-source-heads.json").write_text(json.dumps(summary, indent=2) + "\\n")
-    (output / "path-source-matrix.json").write_text(json.dumps(matrix, indent=2) + "\\n")
-    (output / "conflicts.json").write_text(json.dumps(conflicts, indent=2) + "\\n")
+    (output / "resolved-source-heads.json").write_text(json.dumps(summary, indent=2) + "\n")
+    (output / "path-source-matrix.json").write_text(json.dumps(matrix, indent=2) + "\n")
+    (output / "conflicts.json").write_text(json.dumps(conflicts, indent=2) + "\n")
     provenance = [{"source_id": s["source_id"], "branch": s["branch"],
                    "repository": s["repository"], "commit": s["commit"],
                    "materialized_root": f"sources/{s['source_id']}"} for s in sources]
-    (output / "provenance-manifest.json").write_text(json.dumps(provenance, indent=2) + "\\n")
+    (output / "provenance-manifest.json").write_text(json.dumps(provenance, indent=2) + "\n")
     validation = summary["validation"] | {"path_count": len(matrix), "conflict_count": len(conflicts),
         "gitlink_count": summary["gitlink_count"], "lfs_pointer_count": summary["lfs_pointer_count"]}
-    (output / "validation-report.json").write_text(json.dumps(validation, indent=2) + "\\n")
+    (output / "validation-report.json").write_text(json.dumps(validation, indent=2) + "\n")
     print(json.dumps({"path_count": len(matrix), "conflict_count": len(conflicts),
                       "gitlink_count": summary["gitlink_count"], "lfs_pointer_count": summary["lfs_pointer_count"]}))
 
