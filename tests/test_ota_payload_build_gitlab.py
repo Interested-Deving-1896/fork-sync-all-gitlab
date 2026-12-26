@@ -91,6 +91,11 @@ class GitLabOtaBuilderTests(unittest.TestCase):
             self.assertFalse((payload / ".github/workflows/managed.yml").exists())
             self.assertTrue((payload / ".github/workflows/custom.yml").exists())
 
+    def test_missing_template_manifest_fails_closed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaisesRegex(RuntimeError, "template manifest not found"):
+                BUILDER.workflow_ownership(Path(tmp) / "missing.yml", "")
+
     def test_empty_upstream_override_does_not_consume_next_yaml_key(self):
         config = "upstream_override: \"\"\npinned_sha: abc123\n"
         self.assertEqual(BUILDER.scalar(config, "upstream_override"), "")
