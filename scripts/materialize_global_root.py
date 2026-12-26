@@ -61,7 +61,8 @@ def materialize(source_id, branch, repo, workspace):
             raise RuntimeError(f"{source_id}: missing materialized path {path}")
         records.append(record)
     return {"source_id": source_id, "branch": branch, "repository": REPOSITORY,
-            "commit": commit, "file_entries": len(records), "gitlinks": gitlinks,
+            "commit": commit, "tree_entries": len(records),
+            "file_entries": len(records) - len(gitlinks), "gitlinks": gitlinks,
             "lfs_pointers": lfs, "entries": records}
 
 def build_path_matrix(sources):
