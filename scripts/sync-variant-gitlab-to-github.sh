@@ -38,6 +38,11 @@ echo "  Target:  ${GITHUB_REPO}"
 [[ "$DRY_RUN" == "true" ]] && echo "  Mode:    dry run"
 echo ""
 
+DRY_RUN_ARGS=()
+if [[ "$DRY_RUN" == "true" ]]; then
+  DRY_RUN_ARGS+=(--dry-run)
+fi
+
 python3 "${SCRIPT_DIR}/variant-merge.py" \
   --github-token   "$GH_TOKEN" \
   --gitlab-token   "$GITLAB_TOKEN" \
@@ -45,4 +50,4 @@ python3 "${SCRIPT_DIR}/variant-merge.py" \
   --gitlab-project "$GITLAB_PROJECT" \
   --gitlab-url     "$GITLAB_URL" \
   --direction      gitlab-to-github \
-  ${DRY_RUN:+--dry-run}
+  "${DRY_RUN_ARGS[@]}"
