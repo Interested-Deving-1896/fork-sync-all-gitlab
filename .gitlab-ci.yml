@@ -18,6 +18,17 @@ variables:
   GITHUB_REPO: "Interested-Deving-1896/fork-sync-all"
   GITLAB_PROJECT: ""
 
+# ── Offline adapter policy tests ───────────────────────────────────────────────
+
+variant-merge-policy-tests:
+  stage: test
+  image: python:3.12
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_PIPELINE_SOURCE == "push"'
+  script:
+    - python -m unittest discover -s tests -p 'test_*.py' -v
+
 # ── Sync all forks ────────────────────────────────────────────────────────────
 
 sync-forks:
