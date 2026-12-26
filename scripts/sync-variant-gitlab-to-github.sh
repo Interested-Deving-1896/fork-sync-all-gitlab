@@ -26,7 +26,7 @@ set -uo pipefail
 : "${GITLAB_TOKEN:?GITLAB_TOKEN is required}"
 
 GITHUB_REPO="${GITHUB_REPO:-Interested-Deving-1896/fork-sync-all}"
-GITLAB_PROJECT="${GITLAB_PROJECT:-openos-project/fork-sync-all-gitlab}"
+: "${GITLAB_PROJECT:?GITLAB_PROJECT must identify the explicitly configured GitLab target}"
 GITLAB_URL="${GITLAB_URL:-https://gitlab.com}"
 DRY_RUN="${DRY_RUN:-false}"
 
