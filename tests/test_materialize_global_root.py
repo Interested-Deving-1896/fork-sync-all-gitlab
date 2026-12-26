@@ -22,7 +22,7 @@ class MaterializerTests(unittest.TestCase):
             repo = Path(tmp)
             MODULE.run(["git", "init", "-q"], repo)
             (repo / "normal.txt").write_text("content")
-            (repo / "run.sh").write_text("#!/bin/sh\\n")
+            (repo / "run.sh").write_text("#!/bin/sh\n")
             (repo / "run.sh").chmod(0o755)
             MODULE.run(["git", "add", "."], repo)
             MODULE.run(["git", "-c", "user.name=Test", "-c",
