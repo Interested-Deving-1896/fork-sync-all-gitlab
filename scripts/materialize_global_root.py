@@ -42,7 +42,10 @@ def materialize(source_id, branch, repo, workspace):
     records, gitlinks, lfs = [], [], []
     for path, mode, kind, oid in entries:
         if kind == "commit":
-            gitlinks.append({"path": path, "mode": mode, "commit": oid})
+            gitlink = {"path": path, "mode": mode, "commit": oid}
+            gitlinks.append(gitlink)
+            records.append({"path": path, "mode": mode, "git_object_type": kind,
+                            "git_object_id": oid, "kind": "gitlink"})
             continue
         target = dest / path
         record = {"path": path, "mode": mode, "git_object_type": kind, "git_object_id": oid}
@@ -61,6 +64,30 @@ def materialize(source_id, branch, repo, workspace):
             "commit": commit, "file_entries": len(records), "gitlinks": gitlinks,
             "lfs_pointers": lfs, "entries": records}
 
+def build_path_matrix(sources):
+    """Build a provenance matrix, including gitlinks and their target commits."""
+    by_path = {}
+    for source in sources:
+        for entry in source["entries"]:
+            by_path.setdefault(entry["path"], []).append({
+                "source_id": source["source_id"], "branch": source["branch"],
+                "mode": entry["mode"], "git_object_id": entry["git_object_id"],
+                "sha256": entry.get("sha256"), "kind": entry["kind"],
+                "target": entry.get("target")})
+    matrix, conflicts = [], []
+    for path, variants in sorted(by_path.items()):
+        signatures = {
+            (v["mode"], v["kind"], v["sha256"], v["target"],
+             v["git_object_id"] if v["kind"] == "gitlink" else None)
+            for v in variants
+        }
+        row = {"path": path, "variants": variants,
+               "classification": "identical-by-bytes-and-mode" if len(signatures) == 1 else "divergent"}
+        matrix.append(row)
+        if len(signatures) > 1:
+            conflicts.append(row)
+    return matrix, conflicts
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--workspace", default=".")
@@ -74,22 +101,7 @@ def main():
         shutil.rmtree(output)
     output.mkdir(parents=True)
     sources = [materialize(key, branch, repo, workspace) for key, branch in SOURCES.items()]
-    by_path = {}
-    for source in sources:
-        for entry in source["entries"]:
-            by_path.setdefault(entry["path"], []).append({
-                "source_id": source["source_id"], "branch": source["branch"],
-                "mode": entry["mode"], "git_object_id": entry["git_object_id"],
-                "sha256": entry.get("sha256"), "kind": entry["kind"],
-                "target": entry.get("target")})
-    matrix, conflicts = [], []
-    for path, variants in sorted(by_path.items()):
-        signatures = {(v["mode"], v["kind"], v["sha256"], v["target"]) for v in variants}
-        row = {"path": path, "variants": variants,
-               "classification": "identical-by-bytes-and-mode" if len(signatures) == 1 else "divergent"}
-        matrix.append(row)
-        if len(signatures) > 1:
-            conflicts.append(row)
+    matrix, conflicts = build_path_matrix(sources)
     summary = {
         "schema_version": 1, "integration_id": "osp-ooc-global-unified-root",
         "status": "four_requested_branch_trees_materialized",
