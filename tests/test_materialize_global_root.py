@@ -32,6 +32,20 @@ class MaterializerTests(unittest.TestCase):
             self.assertEqual(found["normal.txt"], "100644")
             self.assertEqual(found["run.sh"], "100755")
 
+    def test_git_blob_content_verification_accepts_exact_bytes_and_rejects_changes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            MODULE.run(["git", "init", "-q"], repo)
+            source = repo / "source.txt"
+            source.write_bytes(b"original bytes\\n")
+            MODULE.run(["git", "add", "source.txt"], repo)
+            MODULE.run(["git", "-c", "user.name=Test", "-c",
+                        "user.email=test@example.invalid", "commit", "-qm", "fixture"], repo)
+            oid = MODULE.run(["git", "rev-parse", "HEAD:source.txt"], repo).stdout.decode().strip()
+            MODULE.verify_blob_content(repo, oid, b"original bytes\\n")
+            with self.assertRaises(RuntimeError):
+                MODULE.verify_blob_content(repo, oid, b"tampered bytes\\n")
+
     def test_path_matrix_compares_file_bytes_and_modes_not_blob_ids(self):
         sources = [
             {"source_id": "a", "branch": "a", "entries": [
