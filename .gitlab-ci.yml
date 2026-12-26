@@ -11,10 +11,23 @@
 
 variables:
   GITLAB_URL: "https://gitlab.com"
-  GITLAB_NAMESPACE: "openos-project"
-  GITLAB_OWNER: "openos-project"
+  # Set these as project/group CI variables for the intended deployment.
+  # No OSP/OOC target is assumed by this standalone adapter.
+  GITLAB_NAMESPACE: ""
+  GITLAB_OWNER: ""
   GITHUB_REPO: "Interested-Deving-1896/fork-sync-all"
-  GITLAB_PROJECT: "openos-project/fork-sync-all-gitlab"
+  GITLAB_PROJECT: ""
+
+# ── Offline adapter policy tests ───────────────────────────────────────────────
+
+variant-merge-policy-tests:
+  stage: test
+  image: python:3.12
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_PIPELINE_SOURCE == "push"'
+  script:
+    - python -m unittest discover -s tests -p 'test_*.py' -v
 
 # ── Sync all forks ────────────────────────────────────────────────────────────
 
@@ -87,7 +100,7 @@ ota-deliver:
       export OTA_VERSION
       bash scripts/ota-deliver-gitlab.sh
   variables:
-    DRY_RUN: "${DRY_RUN:-false}"
+    DRY_RUN: "true"
   timeout: 2h
 
 # ── OTA discover ──────────────────────────────────────────────────────────────
