@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "integration_id": "osp-ooc-global-unified-root",
-  "status": "scaffold_only",
-  "materialization_status": "not_materialized",
+  "status": "materializer_implemented_pending_execution",
+  "materialization_status": "workflow_and_tests_committed; source_import_pending_workflow_run",
   "purpose": "Top-level reconciliation workspace across GitHub/GitLab combined-root inventories and OSP/OOC provider-blended inventories.",
   "repository": "Interested-Deving-1896/fork-sync-all-gitlab",
   "branch": "unified/osp-ooc-global-root",
@@ -75,5 +75,48 @@
     "merge_authorized": false,
     "live_sync_authorized": false,
     "deployment_authorized": false
-  }
+  },
+  "source_pins": [
+    {
+      "id": "github-osp",
+      "repository": "OpenOS-Project-OSP/fork-sync-all",
+      "ref": "main",
+      "commit": "2d1f226a8bb001a6bea83acb1664c85a15ef6ef2"
+    },
+    {
+      "id": "github-ooc",
+      "repository": "OpenOS-Project-Ecosystem-OOC/fork-sync-all",
+      "ref": "main",
+      "commit": "8f3d2e3d75cec1d6925d2b874ec8b3d4bd919262"
+    },
+    {
+      "id": "gitlab-osp",
+      "project": "openos-project/ops/fork-sync-all",
+      "project_id": "83526937",
+      "ref": "main",
+      "commit": "fde9ab930b1bb92d6b8617f72782b52f3a3afc34"
+    },
+    {
+      "id": "gitlab-ooc",
+      "project": "openos-project-ooc-ecosystem/ops/fork-sync-all",
+      "project_id": "83527873",
+      "ref": "main",
+      "commit": "2a789456d2a59381296b1acab86c0bd8bd52a44a"
+    }
+  ],
+  "materializer": {
+    "script": "scripts/materialize_global_root.py",
+    "tests": "tests/test_materialize_global_root.py",
+    "workflow": ".github/workflows/materialize-global-unified-root.yml",
+    "trigger": "workflow_dispatch",
+    "output_root": "materialized/",
+    "behavior": "Clone each pinned source commit, preserve four independent provenance namespaces, archive tracked content, record blob IDs/modes/SHA-256/symlinks/gitlinks/LFS pointers, and generate path/conflict/provenance/validation reports.",
+    "limitation": "LFS pointer objects are not downloaded; gitlinks are recorded but submodule repositories are not recursively materialized. Source repositories are read-only."
+  },
+  "blockers": [
+    "Manual materialization workflow has been implemented but has not yet been dispatched or run.",
+    "Git LFS payloads are not downloaded; only pointer files are preserved and reported.",
+    "Submodule gitlinks are recorded but their repositories are not recursively materialized.",
+    "Independent review and CI validation are required before any merge."
+  ]
 }
