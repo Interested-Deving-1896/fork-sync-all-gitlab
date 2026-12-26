@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "integration_id": "osp-ooc-global-unified-root",
+  "status": "four_requested_branch_trees_materialized",
+  "policy": "Preserve every branch tree in its own provenance namespace; never select a winner silently.",
+  "sources": [
+    {
+      "source_id": "github-osp-ooc",
+      "branch": "github/osp-ooc-unified-root",
+      "repository": "Interested-Deving-1896/fork-sync-all-gitlab",
+      "commit": "e98569971432ae1ca590a5df8487399ccd77b9df",
+      "tree_entries": 16,
+      "file_entries": 16,
+      "gitlinks": [],
+      "lfs_pointers": []
+    },
+    {
+      "source_id": "gitlab-osp-ooc",
+      "branch": "gitlab/osp-ooc-unified-root",
+      "repository": "Interested-Deving-1896/fork-sync-all-gitlab",
+      "commit": "de310d712985445c45d5a093d8ee1262de07830e",
+      "tree_entries": 16,
+      "file_entries": 16,
+      "gitlinks": [],
+      "lfs_pointers": []
+    },
+    {
+      "source_id": "osp-provider-blend",
+      "branch": "unified/osp-ops-root",
+      "repository": "Interested-Deving-1896/fork-sync-all-gitlab",
+      "commit": "ac7b09c8891435879c85fd4d6b756cdc70616cbd",
+      "tree_entries": 16,
+      "file_entries": 16,
+      "gitlinks": [],
+      "lfs_pointers": []
+    },
+    {
+      "source_id": "ooc-provider-blend",
+      "branch": "unified/ooc-ops-root",
+      "repository": "Interested-Deving-1896/fork-sync-all-gitlab",
+      "commit": "a1f77e3d16d3df947c57949a7e2d105ad58c8527",
+      "tree_entries": 16,
+      "file_entries": 16,
+      "gitlinks": [],
+      "lfs_pointers": []
+    }
+  ],
+  "path_count": 22,
+  "conflict_count": 0,
+  "gitlink_count": 0,
+  "lfs_pointer_count": 0,
+  "validation": {
+    "branch_refs_fetched": true,
+    "commit_ids_resolved_at_run_time": true,
+    "archive_paths_verified": true,
+    "content_sha256_computed": true,
+    "modes_recorded": true,
+    "symlink_targets_recorded": true,
+    "gitlinks_recorded": true,
+    "lfs_objects_downloaded": false
+  }
+}
