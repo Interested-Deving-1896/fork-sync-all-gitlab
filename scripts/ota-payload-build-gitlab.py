@@ -55,12 +55,13 @@ def scalar(text: str, key: str) -> str:
 
 
 def workflow_ownership(manifest: Path, config: str) -> set[str]:
+    if not manifest.is_file():
+        raise RuntimeError(f"template manifest not found: {manifest}")
     owned: set[str] = set()
-    if manifest.is_file():
-        for line in manifest.read_text(encoding="utf-8").splitlines():
-            item = line.strip().lstrip("- ").split(":", 1)[0].strip()
-            if item.startswith(".github/workflows/"):
-                owned.add(PurePosixPath(item).name)
+    for line in manifest.read_text(encoding="utf-8").splitlines():
+        item = line.strip().lstrip("- ").split(":", 1)[0].strip()
+        if item.startswith(".github/workflows/"):
+            owned.add(PurePosixPath(item).name)
     claimed = set(read_simple_list(config, "claim"))
     disclaimed = set(read_simple_list(config, "disclaim"))
     return (owned - claimed) | disclaimed
