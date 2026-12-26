@@ -29,6 +29,7 @@ def materialize(source_id,url,commit,workspace):
  actual=run(["git","rev-parse","HEAD"],checkout).stdout.decode().strip()
  if actual!=commit: raise RuntimeError(f"{source_id}: expected {commit}, got {actual}")
  entries=git_entries(checkout)
+ dest.mkdir(parents=True,exist_ok=True)
  archive=subprocess.Popen(["git","archive","--format=tar","HEAD"],cwd=checkout,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
  with tarfile.open(fileobj=archive.stdout,mode="r|") as tf: tf.extractall(dest,filter="data")
  archive.stdout.close()
