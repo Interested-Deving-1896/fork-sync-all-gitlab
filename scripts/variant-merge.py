@@ -256,8 +256,18 @@ def main():
     parser.add_argument("--gitlab-url", default="https://gitlab.com")
     parser.add_argument("--direction", choices=["both", "github-to-gitlab", "gitlab-to-github"],
                         default="both")
-    parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--dry-run", action="store_true",
+                        help="Preview changes without writing (recommended)")
+    parser.add_argument("--allow-live-writes", action="store_true",
+                        help="Explicitly authorize writes to the configured provider default branches")
     args = parser.parse_args()
+
+    # Default-deny provider writes. This script writes directly to provider
+    # default branches; a non-dry-run invocation must be explicit at the CLI.
+    if not args.dry_run and not args.allow_live_writes:
+        print("ERROR: writes are disabled; use --dry-run or explicitly pass --allow-live-writes",
+              file=sys.stderr)
+        sys.exit(2)
 
     # Resolve GitLab project ID
     encoded_project = urllib.parse.quote(args.gitlab_project, safe="")
