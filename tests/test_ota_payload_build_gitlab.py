@@ -91,6 +91,10 @@ class GitLabOtaBuilderTests(unittest.TestCase):
             self.assertFalse((payload / ".github/workflows/managed.yml").exists())
             self.assertTrue((payload / ".github/workflows/custom.yml").exists())
 
+    def test_empty_upstream_override_does_not_consume_next_yaml_key(self):
+        config = "upstream_override: \"\"\npinned_sha: abc123\n"
+        self.assertEqual(BUILDER.scalar(config, "upstream_override"), "")
+
     def test_credentials_are_scoped_to_their_provider_hosts(self):
         env = BUILDER.configure_git_auth(
             {}, "https://gitlab.example/group/project.git", "gitlab-secret", "github-secret"
