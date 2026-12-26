@@ -1,6 +1,9 @@
 name: Materialize Global Unified Root
 
 on:
+  push:
+    branches:
+      - unified/osp-ooc-global-root
   workflow_dispatch:
 
 permissions:
