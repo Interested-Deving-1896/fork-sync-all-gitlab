@@ -21,6 +21,12 @@ class GitLabWritePolicyTests(unittest.TestCase):
                 self.assertIn('DRY_RUN="${DRY_RUN:-true}"', content)
                 self.assertIn("ALLOW_LIVE_WRITES", content)
 
+    def test_ota_discovery_initializes_default_before_authorization_check(self):
+        content = self.read("scripts/ota-discover-gitlab.sh")
+        initialize = content.index('DRY_RUN="${DRY_RUN:-true}"')
+        authorize = content.index('if [[ "$DRY_RUN" != "true"')
+        self.assertLess(initialize, authorize)
+
     def test_force_sync_has_separate_destructive_gate(self):
         content = self.read("scripts/sync-all-forks-gitlab.sh")
         self.assertIn('ALLOW_FORCE_SYNC:-false', content)
