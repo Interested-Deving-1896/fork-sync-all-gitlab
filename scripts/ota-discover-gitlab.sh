@@ -28,11 +28,11 @@ source "${SCRIPT_DIR}/gl-api.sh"
 REGISTRY_FILE="${REGISTRY_FILE:-config/ota-registry-gitlab.yml}"
 BLOCKLIST_FILE="${BLOCKLIST_FILE:-config/ota-blocklist-gitlab.yml}"
 SOURCE_PROJECT="${SOURCE_PROJECT:-}"
+DRY_RUN="${DRY_RUN:-true}"
 
 if [[ "$DRY_RUN" != "true" && "${ALLOW_LIVE_WRITES:-false}" != "true" ]]; then
   gl_die "Live OTA registry discovery writes require ALLOW_LIVE_WRITES=true"
 fi
-DRY_RUN="${DRY_RUN:-true}"
 
 found=0; added=0; skipped=0
 
@@ -63,7 +63,7 @@ with open('${REGISTRY_FILE}') as f:
             print(s.split(':', 1)[1].strip().strip('\"'))
 " 2>/dev/null || true)
 
-# ── read blocklist namespaces ─────────────────────────────────────────────────
+# ── read blocklist namespaces ───────────────────────────────────────────────────
 
 mapfile -t BLOCKED_NS < <(python3 -c "
 in_ns = False
