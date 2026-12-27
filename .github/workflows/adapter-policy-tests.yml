@@ -12,6 +12,7 @@ on:
     branches:
       - main
       - "audit/**"
+      - reconcile/osp-ooc-global-root-hardening-v2
     paths:
       - "scripts/variant-merge.py"
       - "tests/**"
