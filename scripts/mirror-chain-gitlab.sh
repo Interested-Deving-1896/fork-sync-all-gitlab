@@ -16,7 +16,7 @@
 #   GITLAB_DOWNSTREAM   Space-separated downstream namespaces to mirror into
 #                       Default: empty (no downstream push)
 #   REPO_FILTER         Substring filter on project name
-#   DRY_RUN             false
+#   DRY_RUN             true (default); live writes require ALLOW_LIVE_WRITES=true
 #   SUBGROUP_MAP        Path to subgroup map YAML (default: config/gitlab-subgroups.yml)
 #
 set -uo pipefail
@@ -27,10 +27,14 @@ source "${SCRIPT_DIR}/gl-api.sh"
 
 : "${GITLAB_SOURCE_NS:?GITLAB_SOURCE_NS is required}"
 
-DRY_RUN="${DRY_RUN:-false}"
+DRY_RUN="${DRY_RUN:-true}"
 REPO_FILTER="${REPO_FILTER:-}"
 GITLAB_DOWNSTREAM="${GITLAB_DOWNSTREAM:-}"
 SUBGROUP_MAP="${SUBGROUP_MAP:-config/gitlab-subgroups.yml}"
+
+if [[ "$DRY_RUN" != "true" && "${ALLOW_LIVE_WRITES:-false}" != "true" ]]; then
+  gl_die "Live mirror writes require ALLOW_LIVE_WRITES=true"
+fi
 
 pushed=0; failed=0; skipped=0
 
