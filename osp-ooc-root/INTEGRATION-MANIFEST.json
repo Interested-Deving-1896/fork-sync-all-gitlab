@@ -38,7 +38,10 @@
     "modes": "all imported paths are 100644"
   },
   "safety": {
-    "provider_workflows_and_scripts_are_nested_and_not_activated": true,
+    "imported_copy_is_nested": true,
+    "root_gitlab_ci_matches_imported_snapshot": true,
+    "root_gitlab_ci_contains_write_capable_defaults": true,
+    "gitlab_pipeline_activation_on_external_projects_verified": false,
     "no_provider_writes_performed": true,
     "no_live_sync_or_ota_delivery_performed": true,
     "no_credentials_copied_or_rotated": true,
@@ -57,7 +60,8 @@
   "limitations": [
     "This is a content union of four pinned workspace snapshots, not a canonical executable root or proof of provider repository parity.",
     "No source branch winner was selected; all four source namespaces remain represented in the provenance evidence.",
-    "Imported .gitlab-ci.yml and scripts remain inert under this nested directory until separately reviewed and explicitly wired.",
+    "The imported .gitlab-ci.yml is nested under osp-ooc-root/, but the repository already has a root .gitlab-ci.yml with byte-identical content. That root pipeline includes scheduled/manual jobs and DRY_RUN=false defaults for mutation-capable scripts; do not activate or mirror this repository into GitLab until separately hardened and validated.",
+    "Whether a GitLab project or mirror executes the repository root pipeline has not been verified. No such activation was performed by this work.",
     "LFS payloads and recursive submodule contents are outside this materialization."
   ]
 }
