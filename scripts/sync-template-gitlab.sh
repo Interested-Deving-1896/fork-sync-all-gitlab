@@ -30,6 +30,9 @@ DRY_RUN="${DRY_RUN:-true}"
 REPO_FILTER="${REPO_FILTER:-}"
 FORCE="${FORCE:-false}"
 
+if [[ "$FORCE" == "true" && "${ALLOW_TEMPLATE_FORCE:-false}" != "true" ]]; then
+  gl_die "Overwriting existing consumer files requires ALLOW_TEMPLATE_FORCE=true"
+fi
 if [[ "$DRY_RUN" != "true" && "${ALLOW_LIVE_WRITES:-false}" != "true" ]]; then
   gl_die "Live template propagation requires ALLOW_LIVE_WRITES=true"
 fi
