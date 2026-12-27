@@ -17,7 +17,7 @@
 #   REGISTRY_FILE       config/ota-registry-gitlab.yml (default)
 #   BLOCKLIST_FILE      config/ota-blocklist-gitlab.yml (default)
 #   SOURCE_PROJECT      Namespace/path of fork-sync-all-gitlab (default: auto-detect)
-#   DRY_RUN             false
+#   DRY_RUN             true (default); registry writes require ALLOW_LIVE_WRITES=true
 #
 set -uo pipefail
 
@@ -28,7 +28,11 @@ source "${SCRIPT_DIR}/gl-api.sh"
 REGISTRY_FILE="${REGISTRY_FILE:-config/ota-registry-gitlab.yml}"
 BLOCKLIST_FILE="${BLOCKLIST_FILE:-config/ota-blocklist-gitlab.yml}"
 SOURCE_PROJECT="${SOURCE_PROJECT:-}"
-DRY_RUN="${DRY_RUN:-false}"
+
+if [[ "$DRY_RUN" != "true" && "${ALLOW_LIVE_WRITES:-false}" != "true" ]]; then
+  gl_die "Live OTA registry discovery writes require ALLOW_LIVE_WRITES=true"
+fi
+DRY_RUN="${DRY_RUN:-true}"
 
 found=0; added=0; skipped=0
 

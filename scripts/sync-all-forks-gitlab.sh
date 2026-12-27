@@ -14,7 +14,8 @@
 #
 # Optional env:
 #   GITLAB_URL        https://gitlab.com (default)
-#   DRY_RUN           false
+#   DRY_RUN           true (default); live writes require ALLOW_LIVE_WRITES=true
+#   ALLOW_FORCE_SYNC   true only after separately reviewing destructive divergence
 #   FORCE             false — reset diverged branches to upstream HEAD
 #   REPO_FILTER       substring filter on project name
 #   BRANCH_FILTER     only sync projects whose default branch matches
@@ -27,8 +28,17 @@ source "${SCRIPT_DIR}/gl-api.sh"
 
 : "${GITLAB_OWNER:?GITLAB_OWNER is required}"
 
-DRY_RUN="${DRY_RUN:-false}"
+DRY_RUN="${DRY_RUN:-true}"
 FORCE="${FORCE:-false}"
+
+if [[ "$DRY_RUN" != "true" && "${ALLOW_LIVE_WRITES:-false}" != "true" ]]; then
+  echo "ERROR: live fork synchronization requires ALLOW_LIVE_WRITES=true" >&2
+  exit 2
+fi
+if [[ "$FORCE" == "true" && "${ALLOW_FORCE_SYNC:-false}" != "true" ]]; then
+  echo "ERROR: destructive force synchronization requires ALLOW_FORCE_SYNC=true" >&2
+  exit 2
+fi
 REPO_FILTER="${REPO_FILTER:-}"
 BRANCH_FILTER="${BRANCH_FILTER:-}"
 
