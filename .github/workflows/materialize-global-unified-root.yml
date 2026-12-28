@@ -39,6 +39,10 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$branch"
           git add materialized/
+          if git diff --cached --quiet; then
+            echo "Materialization is already current; validation passed and no review branch is needed."
+            exit 0
+          fi
           git commit -m "Materialize the four requested OSP/OOC workspace branches"
           git push origin "$branch"
           gh pr create --draft --repo "$GITHUB_REPOSITORY" \
