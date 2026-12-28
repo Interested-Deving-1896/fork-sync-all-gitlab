@@ -1,0 +1,35 @@
+name: Adapter policy tests
+
+on:
+  pull_request:
+    paths:
+      - "scripts/variant-merge.py"
+      - "scripts/ota-payload-build-gitlab.py"
+      - "scripts/ota-payload-build-gitlab.sh"
+      - "tests/**"
+      - ".github/workflows/adapter-policy-tests.yml"
+  push:
+    branches:
+      - main
+      - "audit/**"
+      - reconcile/osp-ooc-global-root-hardening-v2
+    paths:
+      - "scripts/variant-merge.py"
+      - "tests/**"
+      - ".github/workflows/adapter-policy-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  offline-policy-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run offline policy tests
+        run: python -m unittest discover -s tests -p 'test_*.py' -v

@@ -28,8 +28,15 @@ source "${SCRIPT_DIR}/gl-api.sh"
 REGISTRY_FILE="${REGISTRY_FILE:-config/ota-registry-gitlab.yml}"
 BLOCKLIST_FILE="${BLOCKLIST_FILE:-config/ota-blocklist-gitlab.yml}"
 MANIFEST_FILE="${MANIFEST_FILE:-config/template-manifest.yml}"
-DRY_RUN="${DRY_RUN:-false}"
+DRY_RUN="${DRY_RUN:-true}"
 REPO_FILTER="${REPO_FILTER:-}"
+
+# Delivery pushes branches and opens merge requests in consumer projects.
+# Keep it preview-only unless a separate, explicit delivery authorization exists.
+if [[ "$DRY_RUN" != "true" && "${ALLOW_OTA_DELIVERY:-false}" != "true" ]]; then
+  gl_warn "Live OTA delivery is disabled; set ALLOW_OTA_DELIVERY=true only after reviewing the target registry and payload."
+  exit 2
+fi
 
 delivered=0; skipped=0; failed=0
 

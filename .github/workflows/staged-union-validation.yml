@@ -11,6 +11,7 @@ on:
   push:
     branches:
       - validation/staged-union-contract
+      - reconcile/osp-ooc-global-root-hardening-v2
 
 permissions:
   contents: read

@@ -14,7 +14,8 @@
 #
 # Optional env:
 #   GITLAB_URL        https://gitlab.com (default)
-#   DRY_RUN           false
+#   DRY_RUN           true (default); live writes require ALLOW_LIVE_WRITES=true
+#   ALLOW_FORCE_SYNC   true only after separately reviewing destructive divergence
 #   FORCE             false — reset diverged branches to upstream HEAD
 #   REPO_FILTER       substring filter on project name
 #   BRANCH_FILTER     only sync projects whose default branch matches
@@ -27,8 +28,17 @@ source "${SCRIPT_DIR}/gl-api.sh"
 
 : "${GITLAB_OWNER:?GITLAB_OWNER is required}"
 
-DRY_RUN="${DRY_RUN:-false}"
+DRY_RUN="${DRY_RUN:-true}"
 FORCE="${FORCE:-false}"
+
+if [[ "$DRY_RUN" != "true" && "${ALLOW_LIVE_WRITES:-false}" != "true" ]]; then
+  echo "ERROR: live fork synchronization requires ALLOW_LIVE_WRITES=true" >&2
+  exit 2
+fi
+if [[ "$FORCE" == "true" && "${ALLOW_FORCE_SYNC:-false}" != "true" ]]; then
+  echo "ERROR: destructive force synchronization requires ALLOW_FORCE_SYNC=true" >&2
+  exit 2
+fi
 REPO_FILTER="${REPO_FILTER:-}"
 BRANCH_FILTER="${BRANCH_FILTER:-}"
 
@@ -67,6 +77,17 @@ sync_default_branch_gl() {
 # Git-based fallback: clone fork, fetch upstream, force-push
 git_fallback_sync_gl() {
   local clone_url="$1" upstream_url="$2" branch="$3"
+
+  # This fallback performs a force-push. Never allow it after an ordinary
+  # API failure; it requires an explicit FORCE=true authorization.
+  if [[ "$FORCE" != "true" ]]; then
+    echo "    fallback blocked: set FORCE=true only after reviewing divergence"
+    return 1
+  fi
+  if [[ "$DRY_RUN" == "true" ]]; then
+    echo "    fallback blocked: dry-run mode"
+    return 1
+  fi
 
   if ! command -v git &>/dev/null; then
     echo "    fallback: git not available"
@@ -114,10 +135,13 @@ git_fallback_sync_gl() {
 
 echo "Fetching all forks for ${GITLAB_OWNER}..."
 
+FORK_RAW="$(
+  gl_api_paginate "groups/${GITLAB_OWNER}/projects?with_forks_only=true&include_subgroups=true" 2>/dev/null \
+  || gl_api_paginate "users/${GITLAB_OWNER}/projects?with_forks_only=true" 2>/dev/null
+)"
+
 mapfile -t FORK_LINES < <(
-  gl_api_paginate "groups/${GITLAB_OWNER}/projects?with_forks_only=true" 2>/dev/null \
-  || gl_api_paginate "users/${GITLAB_OWNER}/projects?with_forks_only=true" 2>/dev/null \
-  | python3 -c "
+  printf '%s\\n' "$FORK_RAW" | python3 -c "
 import sys, json
 for line in sys.stdin:
     line = line.strip()
@@ -125,14 +149,15 @@ for line in sys.stdin:
         continue
     try:
         p = json.loads(line)
-        if not p.get('forked_from_project'):
+        upstream = p.get('forked_from_project') or {}
+        if not upstream:
             continue
         print(p['id'], p['path_with_namespace'],
-              p.get('default_branch','main'),
-              p['forked_from_project']['http_url_to_repo'],
-              p['http_url_to_repo'])
-    except:
-        pass
+              p.get('default_branch') or 'main',
+              upstream.get('http_url_to_repo', ''),
+              p.get('http_url_to_repo', ''))
+    except (ValueError, KeyError, TypeError):
+        continue
 " 2>/dev/null
 )
 
@@ -195,14 +220,8 @@ for line in "${FORK_LINES[@]}"; do
       (( failed++ ))
     fi
   else
-    echo "  API sync failed — trying git fallback..."
-    if git_fallback_sync_gl "$clone_url" "$upstream_url" "$default_branch"; then
-      echo "  git fallback sync — done."
-      (( synced++ ))
-    else
-      echo "  Sync failed (API + git fallback both failed)."
-      (( failed++ ))
-    fi
+    echo "  API sync failed — refusing destructive fallback because FORCE is not true."
+    (( failed++ ))
   fi
 done
 

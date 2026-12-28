@@ -245,6 +245,16 @@ def merge_ota_blocklist(gh_content: str, gl_content: str) -> str:
     return result
 
 
+# ── Authorization ─────────────────────────────────────────────────────────────
+
+def require_write_authorization(dry_run: bool, allow_live_writes: bool) -> None:
+    """Refuse default-branch writes unless explicitly authorized."""
+    if not dry_run and not allow_live_writes:
+        raise PermissionError(
+            "writes are disabled; use --dry-run or explicitly pass --allow-live-writes"
+        )
+
+
 # ── Main ──────────────────────────────────────────────────────────────────────
 
 def main():
@@ -252,12 +262,23 @@ def main():
     parser.add_argument("--github-token", required=True)
     parser.add_argument("--gitlab-token", required=True)
     parser.add_argument("--github-repo", default="Interested-Deving-1896/fork-sync-all")
-    parser.add_argument("--gitlab-project", default="openos-project/fork-sync-all-gitlab")
+    parser.add_argument("--gitlab-project", required=True)
     parser.add_argument("--gitlab-url", default="https://gitlab.com")
     parser.add_argument("--direction", choices=["both", "github-to-gitlab", "gitlab-to-github"],
                         default="both")
-    parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--dry-run", action="store_true",
+                        help="Preview changes without writing (recommended)")
+    parser.add_argument("--allow-live-writes", action="store_true",
+                        help="Explicitly authorize writes to the configured provider default branches")
     args = parser.parse_args()
+
+    # Default-deny provider writes. This script writes directly to provider
+    # default branches; a non-dry-run invocation must be explicit at the CLI.
+    try:
+        require_write_authorization(args.dry_run, args.allow_live_writes)
+    except PermissionError as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        sys.exit(2)
 
     # Resolve GitLab project ID
     encoded_project = urllib.parse.quote(args.gitlab_project, safe="")
