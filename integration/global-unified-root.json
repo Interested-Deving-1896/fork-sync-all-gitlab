@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.0",
+  "integration_id": "osp-ooc-global-unified-root",
+  "status": "corrected_materializer_implemented_pending_execution",
+  "materialization_status": "four_requested_workspace_branch_inputs; exact heads resolved by workflow at run time",
+  "purpose": "Provenance-preserving integration of the four named workspace branches in the central integration repository.",
+  "repository": "Interested-Deving-1896/fork-sync-all-gitlab",
+  "branch": "unified/osp-ooc-global-root",
+  "inputs": [
+    {
+      "id": "github_combined",
+      "branch": "github/osp-ooc-unified-root",
+      "provider": "github",
+      "scope": [
+        "OSP",
+        "OOC"
+      ],
+      "head_commit": "resolve_and_record_at_materialization",
+      "content_materialized": false
+    },
+    {
+      "id": "gitlab_combined",
+      "branch": "gitlab/osp-ooc-unified-root",
+      "provider": "gitlab",
+      "scope": [
+        "OSP",
+        "OOC"
+      ],
+      "head_commit": "resolve_and_record_at_materialization",
+      "content_materialized": false
+    },
+    {
+      "id": "osp_provider_blend",
+      "branch": "unified/osp-ops-root",
+      "provider": "cross-provider",
+      "scope": [
+        "OSP"
+      ],
+      "head_commit": "resolve_and_record_at_materialization",
+      "content_materialized": false
+    },
+    {
+      "id": "ooc_provider_blend",
+      "branch": "unified/ooc-ops-root",
+      "provider": "cross-provider",
+      "scope": [
+        "OOC"
+      ],
+      "head_commit": "resolve_and_record_at_materialization",
+      "content_materialized": false
+    }
+  ],
+  "reconciliation_policy": {
+    "preserve_provenance": true,
+    "silent_winner_selection": false,
+    "identical_content_deduplicate_only_if_content_and_mode_match": true,
+    "divergent_content": "retain namespaced variants until reviewed decision",
+    "verify_file_bytes": true,
+    "preserve_executable_modes": true,
+    "handle_symlinks_submodules_git_lfs_and_binaries": true
+  },
+  "required_outputs": [
+    "materialized/sources/<source-id>/",
+    "materialized/resolved-source-heads.json",
+    "materialized/path-source-matrix.json",
+    "materialized/conflicts.json",
+    "materialized/provenance-manifest.json",
+    "materialized/validation-report.json"
+  ],
+  "gates": {
+    "full_source_materialization": false,
+    "cross_axis_reconciliation": false,
+    "automated_validation": false,
+    "independent_review": false,
+    "merge_authorized": false,
+    "live_sync_authorized": false,
+    "deployment_authorized": false
+  },
+  "materializer": {
+    "script": "scripts/materialize_global_root.py",
+    "tests": "tests/test_materialize_global_root.py",
+    "workflow": ".github/workflows/materialize-global-unified-root.yml",
+    "trigger": "workflow_dispatch",
+    "behavior": "Fetch the four named branches from origin, resolve exact immutable commit IDs at run time, archive each branch tree into an independent provenance namespace, compute SHA-256 hashes and generate path/conflict/provenance/validation reports.",
+    "limitations": "Git LFS payload objects are not downloaded; submodule gitlinks are recorded but submodule repositories are not recursively materialized."
+  },
+  "blockers": [
+    "Workflow file is not yet on default branch, so manual workflow dispatch remains unavailable until accepted into default branch.",
+    "Materialization workflow has not yet been executed; generated source trees and reports are not yet available.",
+    "Git LFS payloads and recursive submodule materialization remain outstanding.",
+    "Independent review and CI validation are required before any merge."
+  ]
+}\n
