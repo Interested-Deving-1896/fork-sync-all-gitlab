@@ -1,0 +1,48 @@
+import json
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+EXPECTED_HEADS = {
+    "github/osp-ooc-unified-root": "e98569971432ae1ca590a5df8487399ccd77b9df",
+    "gitlab/osp-ooc-unified-root": "de310d712985445c45d5a093d8ee1262de07830e",
+    "unified/osp-ops-root": "ac7b09c8891435879c85fd4d6b756cdc70616cbd",
+    "unified/ooc-ops-root": "a1f77e3d16d3df947c57949a7e2d105ad58c8527",
+}
+
+
+class OfflineRemediationContractTests(unittest.TestCase):
+    def load(self, path):
+        return json.loads((ROOT / path).read_text(encoding="utf-8"))
+
+    def test_integration_manifest_records_exact_materialized_heads(self):
+        manifest = self.load("integration/global-unified-root.json")
+        self.assertEqual(manifest["status"], "materialized_snapshot_captured_pending_independent_review")
+        self.assertEqual({x["branch"]: x["head_commit"] for x in manifest["inputs"]}, EXPECTED_HEADS)
+        self.assertTrue(all(x["content_materialized"] for x in manifest["inputs"]))
+        self.assertFalse(manifest["gates"]["full_source_materialization"])
+        self.assertTrue(manifest["gates"]["automated_validation"])
+        self.assertFalse(manifest["gates"]["independent_review"])
+        self.assertFalse(manifest["gates"]["merge_authorized"])
+        self.assertFalse(manifest["gates"]["live_sync_authorized"])
+
+    def test_materialization_evidence_is_bounded_and_explicit(self):
+        report = self.load("materialized/validation-report.json")
+        self.assertEqual(report["path_count"], 22)
+        self.assertEqual(report["conflict_count"], 0)
+        self.assertFalse(report["lfs_objects_downloaded"])
+        heads = self.load("materialized/resolved-source-heads.json")
+        self.assertEqual(heads["status"], "four_requested_branch_trees_materialized")
+        self.assertEqual(len(heads["sources"]), 4)
+        manifest = self.load("integration/global-unified-root.json")
+        self.assertIn("not a live GitLab", manifest["materialization_status"])
+
+    def test_write_policy_does_not_claim_to_implement_global_authorization(self):
+        policy = (ROOT / "docs/gitlab-write-policy.md").read_text(encoding="utf-8")
+        self.assertIn("not an #1011 authorization decision", policy)
+        self.assertIn("every mutation-capable path", policy)
+        self.assertIn("deny by default", policy)
+
+
+if __name__ == "__main__":
+    unittest.main()
