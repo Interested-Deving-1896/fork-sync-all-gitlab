@@ -1,0 +1,51 @@
+name: Materialize Global Unified Root
+
+on:
+  push:
+    branches:
+      - unified/osp-ooc-global-root
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  materialize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout integration workspace
+        uses: actions/checkout@v4
+        with:
+          ref: unified/osp-ooc-global-root
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Materialize the four requested workspace branches
+        run: |
+          python scripts/materialize_global_root.py --workspace .
+          python -m unittest discover -s tests -v
+      - name: Create provenance-preserving draft review
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          branch="materialized/global-unified-root-${RUN_ID}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add materialized/
+          if git diff --cached --quiet; then
+            echo "Materialization is already current; validation passed and no review branch is needed."
+            exit 0
+          fi
+          git commit -m "Materialize the four requested OSP/OOC workspace branches"
+          git push origin "$branch"
+          gh pr create --draft --repo "$GITHUB_REPOSITORY" \
+            --base unified/osp-ooc-global-root --head "$branch" \
+            --title "Draft: Materialize OSP/OOC global unified root" \
+            --body "Automated, pinned, provenance-preserving source materialization. All four source trees remain namespaced. Review generated path matrix, conflicts, symlinks, gitlinks, and LFS pointers. No source repositories are modified."

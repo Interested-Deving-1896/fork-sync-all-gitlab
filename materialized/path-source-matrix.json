@@ -1,0 +1,710 @@
+[
+  {
+    "path": ".gitlab-ci.yml",
+    "variants": [
+      {
+        "source_id": "github-osp-ooc",
+        "branch": "github/osp-ooc-unified-root",
+        "mode": "100644",
+        "git_object_id": "55bb3161cd344719bb54b4adcbe73bd09fe05a49",
+        "sha256": "b2e22d5965748551c583f7ab7bc3673f81e92205e016276c70eb49437f5d129a",
+        "kind": "file",
+        "target": null
+      },
+      {
+        "source_id": "gitlab-osp-ooc",
+        "branch": "gitlab/osp-ooc-unified-root",
+        "mode": "100644",
+        "git_object_id": "55bb3161cd344719bb54b4adcbe73bd09fe05a49",
+        "sha256": "b2e22d5965748551c583f7ab7bc3673f81e92205e016276c70eb49437f5d129a",
+        "kind": "file",
+        "target": null
+      },
+      {
+        "source_id": "osp-provider-blend",
+        "branch": "unified/osp-ops-root",
+        "mode": "100644",
+        "git_object_id": "55bb3161cd344719bb54b4adcbe73bd09fe05a49",
+        "sha256": "b2e22d5965748551c583f7ab7bc3673f81e92205e016276c70eb49437f5d129a",
+        "kind": "file",
+        "target": null
+      },
+      {
+        "source_id": "ooc-provider-blend",
+        "branch": "unified/ooc-ops-root",
+        "mode": "100644",
+        "git_object_id": "55bb3161cd344719bb54b4adcbe73bd09fe05a49",
+        "sha256": "b2e22d5965748551c583f7ab7bc3673f81e92205e016276c70eb49437f5d129a",
+        "kind": "file",
+        "target": null
+      }
+    ],
+    "classification": "identical-by-bytes-and-mode"
+  },
+  {
+    "path": "AGENTS.md",
+    "variants": [
+      {
+        "source_id": "github-osp-ooc",
+        "branch": "github/osp-ooc-unified-root",
+        "mode": "100644",
+        "git_object_id": "afa57858ce15ffdf8591696d117d17444e750eef",
+        "sha256": "478f231b145da50658fa7b5cd1bcdfd3e79ac9b6907c9fab216be72d134e3ce0",
+        "kind": "file",
+        "target": null
+      },
+      {
+        "source_id": "gitlab-osp-ooc",
+        "branch": "gitlab/osp-ooc-unified-root",
+        "mode": "100644",
+        "git_object_id": "afa57858ce15ffdf8591696d117d17444e750eef",
+        "sha256": "478f231b145da50658fa7b5cd1bcdfd3e79ac9b6907c9fab216be72d134e3ce0",
+        "kind": "file",
+        "target": null
+      },
+      {
+        "source_id": "osp-provider-blend",
+        "branch": "unified/osp-ops-root",
+        "mode": "100644",
+        "git_object_id": "afa57858ce15ffdf8591696d117d17444e750eef",
+        "sha256": "478f231b145da50658fa7b5cd1bcdfd3e79ac9b6907c9fab216be72d134e3ce0",
+        "kind": "file",
+        "target": null
+      },
+      {
+        "source_id": "ooc-provider-blend",
+        "branch": "unified/ooc-ops-root",
+        "mode": "100644",
+        "git_object_id": "afa57858ce15ffdf8591696d117d17444e750eef",
+        "sha256": "478f231b145da50658fa7b5cd1bcdfd3e79ac9b6907c9fab216be72d134e3ce0",
+        "kind": "file",
+        "target": null
+      }
+    ],
+    "classification": "identical-by-bytes-and-mode"
+  },
+  {
+    "path": "config/ota-blocklist-gitlab.yml",
+    "variants": [
+      {
+        "source_id": "github-osp-ooc",
+        "branch": "github/osp-ooc-unified-root",
+        "mode": "100644",
+        "git_object_id": "a39c73b50b60f327b77b13c5107297a88b18f2e6",
+        "sha256": "9437c914a484836c5a157db4455dc32a1c7868cbbb74ed81f0ba39b0b1b1de6c",
+        "kind": "file",
+        "target": null
+      },
+      {
+        "source_id": "gitlab-osp-ooc",
+        "branch": "gitlab/osp-ooc-unified-root",
+        "mode": "100644",
+        "git_object_id": "a39c73b50b60f327b77b13c5107297a88b18f2e6",
+        "sha256": "9437c914a484836c5a157db4455dc32a1c7868cbbb74ed81f0ba39b0b1b1de6c",
+        "kind": "file",
+        "target": null
+      },
+      {
+        "source_id": "osp-provider-blend",
+        "branch": "unified/osp-ops-root",
+        "mode": "100644",
+        "git_object_id": "a39c73b50b60f327b77b13c5107297a88b18f2e6",
+        "sha256": "9437c914a484836c5a157db4455dc32a1c7868cbbb74ed81f0ba39b0b1b1de6c",
+        "kind": "file",
+        "target": null
+      },
+      {
+        "source_id": "ooc-provider-blend",
+        "branch": "unified/ooc-ops-root",
+        "mode": "100644",
+        "git_object_id": "a39c73b50b60f327b77b13c5107297a88b18f2e6",
+        "sha256": "9437c914a484836c5a157db4455dc32a1c7868cbbb74ed81f0ba39b0b1b1de6c",
+        "kind": "file",
+        "target": null
+      }
+    ],
+    "classification": "identical-by-bytes-and-mode"
+  },
+  {
+    "path": "config/ota-registry-gitlab.yml",
+    "variants": [
+      {
+        "source_id": "github-osp-ooc",
+        "branch": "github/osp-ooc-unified-root",
+        "mode": "100644",
+        "git_object_id": "a8b9b1d69087565fd23c14eda66cd5589f5028f6",
+        "sha256": "3ed22c7d45b412369e6107f7ab54b55d2b9f5954b86dd0de217a4b269b0df719",
+        "kind": "file",
+        "target": null
+      },
+      {
+        "source_id": "gitlab-osp-ooc",
+        "branch": "gitlab/osp-ooc-unified-root",
+        "mode": "100644",
+        "git_object_id": "a8b9b1d69087565fd23c14eda66cd5589f5028f6",
+        "sha256": "3ed22c7d45b412369e6107f7ab54b55d2b9f5954b86dd0de217a4b269b0df719",
+        "kind": "file",
+        "target": null
+      },
+      {
+        "source_id": "osp-provider-blend",
+        "branch": "unified/osp-ops-root",
+        "mode": "100644",
+        "git_object_id": "a8b9b1d69087565fd23c14eda66cd5589f5028f6",
+        "sha256": "3ed22c7d45b412369e6107f7ab54b55d2b9f5954b86dd0de217a4b269b0df719",
+        "kind": "file",
+        "target": null
+      },
+      {
+        "source_id": "ooc-provider-blend",
+        "branch": "unified/ooc-ops-root",
+        "mode": "100644",
+        "git_object_id": "a8b9b1d69087565fd23c14eda66cd5589f5028f6",
+        "sha256": "3ed22c7d45b412369e6107f7ab54b55d2b9f5954b86dd0de217a4b269b0df719",
+        "kind": "file",
+        "target": null
+      }
+    ],
+    "classification": "identical-by-bytes-and-mode"
+  },
+  {
+    "path": "config/template-consumers-gitlab.yml",
+    "variants": [
+      {
+        "source_id": "github-osp-ooc",
+        "branch": "github/osp-ooc-unified-root",
+        "mode": "100644",
+        "git_object_id": "45d27b481c80590895704c7a00e77d48bfcfc578",
+        "sha256": "0b4af9f0a41365245692936745bfe6dbcb640a11cb0b044b75685d79f98c15a7",
+        "kind": "file",
+        "target": null
+      },
+      {
+        "source_id": "gitlab-osp-ooc",
+        "branch": "gitlab/osp-ooc-unified-root",
+        "mode": "100644",
+        "git_object_id": "45d27b481c80590895704c7a00e77d48bfcfc578",
+        "sha256": "0b4af9f0a41365245692936745bfe6dbcb640a11cb0b044b75685d79f98c15a7",
+        "kind": "file",
+        "target": null
+      },
+      {
+        "source_id": "osp-provider-blend",
+        "branch": "unified/osp-ops-root",
+        "mode": "100644",
+        "git_object_id": "45d27b481c80590895704c7a00e77d48bfcfc578",
+        "sha256": "0b4af9f0a41365245692936745bfe6dbcb640a11cb0b044b75685d79f98c15a7",
+        "kind": "file",
+        "target": null
+      },
+      {
+        "source_id": "ooc-provider-blend",
+        "branch": "unified/ooc-ops-root",
+        "mode": "100644",
+        "git_object_id": "45d27b481c80590895704c7a00e77d48bfcfc578",
+        "sha256": "0b4af9f0a41365245692936745bfe6dbcb640a11cb0b044b75685d79f98c15a7",
+        "kind": "file",
+        "target": null
+      }
+    ],
+    "classification": "identical-by-bytes-and-mode"
+  },
+  {
+    "path": "github-snapshots/README-unified.md",
+    "variants": [
+      {
+        "source_id": "github-osp-ooc",
+        "branch": "github/osp-ooc-unified-root",
+        "mode": "100644",
+        "git_object_id": "d9ef2145a27037d0524546ffc3c5fca2e8761dcb",
+        "sha256": "1db8e308d8097601daa2c58fcb577abbdd3e2d524dadacca26bbde7713cfd5ab",
+        "kind": "file",
+        "target": null
+      }
+    ],
+    "classification": "identical-by-bytes-and-mode"
+  },
+  {
+    "path": "github-snapshots/osp-ooc-unified-root.json",
+    "variants": [
+      {
+        "source_id": "github-osp-ooc",
+        "branch": "github/osp-ooc-unified-root",
+        "mode": "100644",
+        "git_object_id": "d8c8833345aa2aea86d1c6cf5552068ba27eada5",
+        "sha256": "6f06a5cd1c5dd62d441a4d680fb746ab8cbdbcd9099047b6672705ad84001511",
+        "kind": "file",
+        "target": null
+      }
+    ],
+    "classification": "identical-by-bytes-and-mode"
+  },
+  {
+    "path": "gitlab-snapshots/README.md",
+    "variants": [
+      {
+        "source_id": "gitlab-osp-ooc",
+        "branch": "gitlab/osp-ooc-unified-root",
+        "mode": "100644",
+        "git_object_id": "ab5162dd361ee67f977699f97da40e12e742eecb",
+        "sha256": "f35c2fc7b82d2d229919d83e11827f630938d0b4ee567ddf38052967f882883a",
+        "kind": "file",
+        "target": null
+      }
+    ],
+    "classification": "identical-by-bytes-and-mode"
+  },
+  {
+    "path": "gitlab-snapshots/osp-ooc-unified-root-tree.json",
+    "variants": [
+      {
+        "source_id": "gitlab-osp-ooc",
+        "branch": "gitlab/osp-ooc-unified-root",
+        "mode": "100644",
+        "git_object_id": "1825c3393689f617bf667bc9e7b9587078e51bdc",
+        "sha256": "04a3c5ba20c0f5c5fa6e67bcb1cb2d47100d8056443f7c1cfa435d0d4dac2216",
+        "kind": "file",
+        "target": null
+      }
+    ],
+    "classification": "identical-by-bytes-and-mode"
+  },
+  {
+    "path": "scripts/gl-api.sh",
+    "variants": [
+      {
+        "source_id": "github-osp-ooc",
+        "branch": "github/osp-ooc-unified-root",
+        "mode": "100644",
+        "git_object_id": "3e5237de93f53e498ba270ed7a167fb67bfcb097",
+        "sha256": "d7cbb988c9e078f9b09e95c959d5fb90a69f24d80929fa98df4318e9a4be20f7",
+        "kind": "file",
+        "target": null
+      },
+      {
+        "source_id": "gitlab-osp-ooc",
+        "branch": "gitlab/osp-ooc-unified-root",
+        "mode": "100644",
+        "git_object_id": "3e5237de93f53e498ba270ed7a167fb67bfcb097",
+        "sha256": "d7cbb988c9e078f9b09e95c959d5fb90a69f24d80929fa98df4318e9a4be20f7",
+        "kind": "file",
+        "target": null
+      },
+      {
+        "source_id": "osp-provider-blend",
+        "branch": "unified/osp-ops-root",
+        "mode": "100644",
+        "git_object_id": "3e5237de93f53e498ba270ed7a167fb67bfcb097",
+        "sha256": "d7cbb988c9e078f9b09e95c959d5fb90a69f24d80929fa98df4318e9a4be20f7",
+        "kind": "file",
+        "target": null
+      },
+      {
+        "source_id": "ooc-provider-blend",
+        "branch": "unified/ooc-ops-root",
+        "mode": "100644",
+        "git_object_id": "3e5237de93f53e498ba270ed7a167fb67bfcb097",
+        "sha256": "d7cbb988c9e078f9b09e95c959d5fb90a69f24d80929fa98df4318e9a4be20f7",
+        "kind": "file",
+        "target": null
+      }
+    ],
+    "classification": "identical-by-bytes-and-mode"
+  },
+  {
+    "path": "scripts/mirror-chain-gitlab.sh",
+    "variants": [
+      {
+        "source_id": "github-osp-ooc",
+        "branch": "github/osp-ooc-unified-root",
+        "mode": "100644",
+        "git_object_id": "a76e35c4c08c5d175922bb201f966a5fb248b3f1",
+        "sha256": "6dc2167ff5a845a9c018752c12c8fbec5f47edd009d121767566c9bf173b31b8",
+        "kind": "file",
+        "target": null
+      },
+      {
+        "source_id": "gitlab-osp-ooc",
+        "branch": "gitlab/osp-ooc-unified-root",
+        "mode": "100644",
+        "git_object_id": "a76e35c4c08c5d175922bb201f966a5fb248b3f1",
+        "sha256": "6dc2167ff5a845a9c018752c12c8fbec5f47edd009d121767566c9bf173b31b8",
+        "kind": "file",
+        "target": null
+      },
+      {
+        "source_id": "osp-provider-blend",
+        "branch": "unified/osp-ops-root",
+        "mode": "100644",
+        "git_object_id": "a76e35c4c08c5d175922bb201f966a5fb248b3f1",
+        "sha256": "6dc2167ff5a845a9c018752c12c8fbec5f47edd009d121767566c9bf173b31b8",
+        "kind": "file",
+        "target": null
+      },
+      {
+        "source_id": "ooc-provider-blend",
+        "branch": "unified/ooc-ops-root",
+        "mode": "100644",
+        "git_object_id": "a76e35c4c08c5d175922bb201f966a5fb248b3f1",
+        "sha256": "6dc2167ff5a845a9c018752c12c8fbec5f47edd009d121767566c9bf173b31b8",
+        "kind": "file",
+        "target": null
+      }
+    ],
+    "classification": "identical-by-bytes-and-mode"
+  },
+  {
+    "path": "scripts/ota-deliver-gitlab.sh",
+    "variants": [
+      {
+        "source_id": "github-osp-ooc",
+        "branch": "github/osp-ooc-unified-root",
+        "mode": "100644",
+        "git_object_id": "0ed7fe26242558777e703547863ffb181f8ea58f",
+        "sha256": "840140c197db6d3c8c4a02d676aa125788704c0fee9b3ca8d3de48081d254096",
+        "kind": "file",
+        "target": null
+      },
+      {
+        "source_id": "gitlab-osp-ooc",
+        "branch": "gitlab/osp-ooc-unified-root",
+        "mode": "100644",
+        "git_object_id": "0ed7fe26242558777e703547863ffb181f8ea58f",
+        "sha256": "840140c197db6d3c8c4a02d676aa125788704c0fee9b3ca8d3de48081d254096",
+        "kind": "file",
+        "target": null
+      },
+      {
+        "source_id": "osp-provider-blend",
+        "branch": "unified/osp-ops-root",
+        "mode": "100644",
+        "git_object_id": "0ed7fe26242558777e703547863ffb181f8ea58f",
+        "sha256": "840140c197db6d3c8c4a02d676aa125788704c0fee9b3ca8d3de48081d254096",
+        "kind": "file",
+        "target": null
+      },
+      {
+        "source_id": "ooc-provider-blend",
+        "branch": "unified/ooc-ops-root",
+        "mode": "100644",
+        "git_object_id": "0ed7fe26242558777e703547863ffb181f8ea58f",
+        "sha256": "840140c197db6d3c8c4a02d676aa125788704c0fee9b3ca8d3de48081d254096",
+        "kind": "file",
+        "target": null
+      }
+    ],
+    "classification": "identical-by-bytes-and-mode"
+  },
+  {
+    "path": "scripts/ota-discover-gitlab.sh",
+    "variants": [
+      {
+        "source_id": "github-osp-ooc",
+        "branch": "github/osp-ooc-unified-root",
+        "mode": "100644",
+        "git_object_id": "1661fdf42faac29f4e3953d1c9bc4a58dfd32b28",
+        "sha256": "217c6a28fdc426d5e8684eaa2367396328365256780ade17c4ba6abe26333f2e",
+        "kind": "file",
+        "target": null
+      },
+      {
+        "source_id": "gitlab-osp-ooc",
+        "branch": "gitlab/osp-ooc-unified-root",
+        "mode": "100644",
+        "git_object_id": "1661fdf42faac29f4e3953d1c9bc4a58dfd32b28",
+        "sha256": "217c6a28fdc426d5e8684eaa2367396328365256780ade17c4ba6abe26333f2e",
+        "kind": "file",
+        "target": null
+      },
+      {
+        "source_id": "osp-provider-blend",
+        "branch": "unified/osp-ops-root",
+        "mode": "100644",
+        "git_object_id": "1661fdf42faac29f4e3953d1c9bc4a58dfd32b28",
+        "sha256": "217c6a28fdc426d5e8684eaa2367396328365256780ade17c4ba6abe26333f2e",
+        "kind": "file",
+        "target": null
+      },
+      {
+        "source_id": "ooc-provider-blend",
+        "branch": "unified/ooc-ops-root",
+        "mode": "100644",
+        "git_object_id": "1661fdf42faac29f4e3953d1c9bc4a58dfd32b28",
+        "sha256": "217c6a28fdc426d5e8684eaa2367396328365256780ade17c4ba6abe26333f2e",
+        "kind": "file",
+        "target": null
+      }
+    ],
+    "classification": "identical-by-bytes-and-mode"
+  },
+  {
+    "path": "scripts/sync-all-forks-gitlab.sh",
+    "variants": [
+      {
+        "source_id": "github-osp-ooc",
+        "branch": "github/osp-ooc-unified-root",
+        "mode": "100644",
+        "git_object_id": "7835dd4156be440e6dec0f147d299742f151fec2",
+        "sha256": "44e3b598225aa5a40ecaec11f910157507252b0ee0fc65809149600045116d11",
+        "kind": "file",
+        "target": null
+      },
+      {
+        "source_id": "gitlab-osp-ooc",
+        "branch": "gitlab/osp-ooc-unified-root",
+        "mode": "100644",
+        "git_object_id": "7835dd4156be440e6dec0f147d299742f151fec2",
+        "sha256": "44e3b598225aa5a40ecaec11f910157507252b0ee0fc65809149600045116d11",
+        "kind": "file",
+        "target": null
+      },
+      {
+        "source_id": "osp-provider-blend",
+        "branch": "unified/osp-ops-root",
+        "mode": "100644",
+        "git_object_id": "7835dd4156be440e6dec0f147d299742f151fec2",
+        "sha256": "44e3b598225aa5a40ecaec11f910157507252b0ee0fc65809149600045116d11",
+        "kind": "file",
+        "target": null
+      },
+      {
+        "source_id": "ooc-provider-blend",
+        "branch": "unified/ooc-ops-root",
+        "mode": "100644",
+        "git_object_id": "7835dd4156be440e6dec0f147d299742f151fec2",
+        "sha256": "44e3b598225aa5a40ecaec11f910157507252b0ee0fc65809149600045116d11",
+        "kind": "file",
+        "target": null
+      }
+    ],
+    "classification": "identical-by-bytes-and-mode"
+  },
+  {
+    "path": "scripts/sync-template-gitlab.sh",
+    "variants": [
+      {
+        "source_id": "github-osp-ooc",
+        "branch": "github/osp-ooc-unified-root",
+        "mode": "100644",
+        "git_object_id": "5858df437ddfd7d01c20fa6f16fafb881183f564",
+        "sha256": "a3878fe88f98571bd68445147c73adfbd5f67d070761ffe203521b38b467dbfb",
+        "kind": "file",
+        "target": null
+      },
+      {
+        "source_id": "gitlab-osp-ooc",
+        "branch": "gitlab/osp-ooc-unified-root",
+        "mode": "100644",
+        "git_object_id": "5858df437ddfd7d01c20fa6f16fafb881183f564",
+        "sha256": "a3878fe88f98571bd68445147c73adfbd5f67d070761ffe203521b38b467dbfb",
+        "kind": "file",
+        "target": null
+      },
+      {
+        "source_id": "osp-provider-blend",
+        "branch": "unified/osp-ops-root",
+        "mode": "100644",
+        "git_object_id": "5858df437ddfd7d01c20fa6f16fafb881183f564",
+        "sha256": "a3878fe88f98571bd68445147c73adfbd5f67d070761ffe203521b38b467dbfb",
+        "kind": "file",
+        "target": null
+      },
+      {
+        "source_id": "ooc-provider-blend",
+        "branch": "unified/ooc-ops-root",
+        "mode": "100644",
+        "git_object_id": "5858df437ddfd7d01c20fa6f16fafb881183f564",
+        "sha256": "a3878fe88f98571bd68445147c73adfbd5f67d070761ffe203521b38b467dbfb",
+        "kind": "file",
+        "target": null
+      }
+    ],
+    "classification": "identical-by-bytes-and-mode"
+  },
+  {
+    "path": "scripts/sync-variant-github-to-gitlab.sh",
+    "variants": [
+      {
+        "source_id": "github-osp-ooc",
+        "branch": "github/osp-ooc-unified-root",
+        "mode": "100644",
+        "git_object_id": "8fe8467f02ab69d61e3684f9df0171683a01b9b7",
+        "sha256": "c0ec619aa5b37f65db92be48a36de10d4f1e5bdb11e8358b636b17e712ebfbc6",
+        "kind": "file",
+        "target": null
+      },
+      {
+        "source_id": "gitlab-osp-ooc",
+        "branch": "gitlab/osp-ooc-unified-root",
+        "mode": "100644",
+        "git_object_id": "8fe8467f02ab69d61e3684f9df0171683a01b9b7",
+        "sha256": "c0ec619aa5b37f65db92be48a36de10d4f1e5bdb11e8358b636b17e712ebfbc6",
+        "kind": "file",
+        "target": null
+      },
+      {
+        "source_id": "osp-provider-blend",
+        "branch": "unified/osp-ops-root",
+        "mode": "100644",
+        "git_object_id": "8fe8467f02ab69d61e3684f9df0171683a01b9b7",
+        "sha256": "c0ec619aa5b37f65db92be48a36de10d4f1e5bdb11e8358b636b17e712ebfbc6",
+        "kind": "file",
+        "target": null
+      },
+      {
+        "source_id": "ooc-provider-blend",
+        "branch": "unified/ooc-ops-root",
+        "mode": "100644",
+        "git_object_id": "8fe8467f02ab69d61e3684f9df0171683a01b9b7",
+        "sha256": "c0ec619aa5b37f65db92be48a36de10d4f1e5bdb11e8358b636b17e712ebfbc6",
+        "kind": "file",
+        "target": null
+      }
+    ],
+    "classification": "identical-by-bytes-and-mode"
+  },
+  {
+    "path": "scripts/sync-variant-gitlab-to-github.sh",
+    "variants": [
+      {
+        "source_id": "github-osp-ooc",
+        "branch": "github/osp-ooc-unified-root",
+        "mode": "100644",
+        "git_object_id": "f324b21664a2fda0b5653d5a6badd11551c5980e",
+        "sha256": "2f053395259f8343ef16cff832b677be6afb1244a93c1b2e107c2596db52a4a3",
+        "kind": "file",
+        "target": null
+      },
+      {
+        "source_id": "gitlab-osp-ooc",
+        "branch": "gitlab/osp-ooc-unified-root",
+        "mode": "100644",
+        "git_object_id": "f324b21664a2fda0b5653d5a6badd11551c5980e",
+        "sha256": "2f053395259f8343ef16cff832b677be6afb1244a93c1b2e107c2596db52a4a3",
+        "kind": "file",
+        "target": null
+      },
+      {
+        "source_id": "osp-provider-blend",
+        "branch": "unified/osp-ops-root",
+        "mode": "100644",
+        "git_object_id": "f324b21664a2fda0b5653d5a6badd11551c5980e",
+        "sha256": "2f053395259f8343ef16cff832b677be6afb1244a93c1b2e107c2596db52a4a3",
+        "kind": "file",
+        "target": null
+      },
+      {
+        "source_id": "ooc-provider-blend",
+        "branch": "unified/ooc-ops-root",
+        "mode": "100644",
+        "git_object_id": "f324b21664a2fda0b5653d5a6badd11551c5980e",
+        "sha256": "2f053395259f8343ef16cff832b677be6afb1244a93c1b2e107c2596db52a4a3",
+        "kind": "file",
+        "target": null
+      }
+    ],
+    "classification": "identical-by-bytes-and-mode"
+  },
+  {
+    "path": "scripts/variant-merge.py",
+    "variants": [
+      {
+        "source_id": "github-osp-ooc",
+        "branch": "github/osp-ooc-unified-root",
+        "mode": "100644",
+        "git_object_id": "340fa27f9cdc063ccbbbe92e4014064d13d83ed2",
+        "sha256": "bc3851255b0a5329ce067e94e75be6b9616d498b214a6aa2432ab28c06eeef84",
+        "kind": "file",
+        "target": null
+      },
+      {
+        "source_id": "gitlab-osp-ooc",
+        "branch": "gitlab/osp-ooc-unified-root",
+        "mode": "100644",
+        "git_object_id": "340fa27f9cdc063ccbbbe92e4014064d13d83ed2",
+        "sha256": "bc3851255b0a5329ce067e94e75be6b9616d498b214a6aa2432ab28c06eeef84",
+        "kind": "file",
+        "target": null
+      },
+      {
+        "source_id": "osp-provider-blend",
+        "branch": "unified/osp-ops-root",
+        "mode": "100644",
+        "git_object_id": "340fa27f9cdc063ccbbbe92e4014064d13d83ed2",
+        "sha256": "bc3851255b0a5329ce067e94e75be6b9616d498b214a6aa2432ab28c06eeef84",
+        "kind": "file",
+        "target": null
+      },
+      {
+        "source_id": "ooc-provider-blend",
+        "branch": "unified/ooc-ops-root",
+        "mode": "100644",
+        "git_object_id": "340fa27f9cdc063ccbbbe92e4014064d13d83ed2",
+        "sha256": "bc3851255b0a5329ce067e94e75be6b9616d498b214a6aa2432ab28c06eeef84",
+        "kind": "file",
+        "target": null
+      }
+    ],
+    "classification": "identical-by-bytes-and-mode"
+  },
+  {
+    "path": "unified-snapshots/README-ooc.md",
+    "variants": [
+      {
+        "source_id": "ooc-provider-blend",
+        "branch": "unified/ooc-ops-root",
+        "mode": "100644",
+        "git_object_id": "6332c15165f86244ca3380036b2fcba3c9878e94",
+        "sha256": "6c58a873b11f90079ef8c2c28d24fd10a2d11ffbec9bf232ec487408a9e63d6d",
+        "kind": "file",
+        "target": null
+      }
+    ],
+    "classification": "identical-by-bytes-and-mode"
+  },
+  {
+    "path": "unified-snapshots/README-osp.md",
+    "variants": [
+      {
+        "source_id": "osp-provider-blend",
+        "branch": "unified/osp-ops-root",
+        "mode": "100644",
+        "git_object_id": "fc23c25cf162f735484e64eaf5dfd66ea57ced66",
+        "sha256": "c04a2f6151e42b723d70fae7120245e3ca5d3467ad82eb4421bcebce8ef9b06d",
+        "kind": "file",
+        "target": null
+      }
+    ],
+    "classification": "identical-by-bytes-and-mode"
+  },
+  {
+    "path": "unified-snapshots/ooc-unified-root.json",
+    "variants": [
+      {
+        "source_id": "ooc-provider-blend",
+        "branch": "unified/ooc-ops-root",
+        "mode": "100644",
+        "git_object_id": "3357340887fb26d946e1edf517caf827f05238c6",
+        "sha256": "e6ade6ab8e6e7301dac59869ca03837e3e6b37a29a4fbfe50a31bf2e2b9c7432",
+        "kind": "file",
+        "target": null
+      }
+    ],
+    "classification": "identical-by-bytes-and-mode"
+  },
+  {
+    "path": "unified-snapshots/osp-unified-root.json",
+    "variants": [
+      {
+        "source_id": "osp-provider-blend",
+        "branch": "unified/osp-ops-root",
+        "mode": "100644",
+        "git_object_id": "479c103b768c68432e2095b4f634112557a08330",
+        "sha256": "2ffa8ac9e5b58d89fe0cd3834a53b8cab15c248538aa72eb34d2ab843e952f68",
+        "kind": "file",
+        "target": null
+      }
+    ],
+    "classification": "identical-by-bytes-and-mode"
+  }
+]
