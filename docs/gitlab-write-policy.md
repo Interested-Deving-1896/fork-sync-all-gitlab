@@ -18,3 +18,11 @@ These environment-variable checks are adapter-local operational guardrails only.
 Before any provider mutation is considered, the canonical FSA #1011 gate must issue a cryptographically verifiable, operation-bound decision and every mutation-capable path must enforce it immediately before the write. Missing, malformed, stale, expired, replayed, mismatched, revoked, or out-of-scope decisions must deny by default. This repository currently does not claim that such a verifier or complete writer interception is implemented.
 
 CI variables must be scoped and protected by the project administrator. No credentials, project settings, schedules, or live provider state are changed by this policy patch.
+
+## Newly identified source-audit blocker: template propagation
+
+The refreshed source snapshot contains a material template-propagation risk. `scripts/sync-template-gitlab.sh` declares `MANIFEST_FILE` but collects candidate files with a broad `find . -type f` scan rather than enforcing the profile include list in `config/template-manifest.yml`. Its exclusion matcher compares paths against several directory names without recursive globbing, so entries beneath those directories may not be excluded. As a result, operational or repository-specific files can enter a consumer payload if the write path is enabled.
+
+**Disposition:** template propagation is not approved for live use. Before reconsideration, implement a manifest-driven allowlist with normalized relative paths, recursive exclusions, per-consumer profile handling, and tests proving that operational material, secrets, generated snapshots, and unrelated project trees cannot be copied. The existing dry-run and environment gates do not mitigate an incorrect payload selection.
+
+This is a source-review finding, not a claim that the workflow was run or that any consumer repository was changed.
