@@ -43,6 +43,14 @@ class OfflineRemediationContractTests(unittest.TestCase):
         self.assertIn("every mutation-capable path", policy)
         self.assertIn("deny by default", policy)
 
+    def test_template_propagation_source_finding_is_explicitly_blocked(self):
+        policy = (ROOT / "docs/gitlab-write-policy.md").read_text(encoding="utf-8")
+        script = (ROOT / "scripts/sync-template-gitlab.sh").read_text(encoding="utf-8")
+        self.assertIn("template propagation is not approved for live use", policy)
+        self.assertIn("find . -type f", script)
+        self.assertIn("MANIFEST_FILE", script)
+        self.assertIn("manifest-driven allowlist", policy)
+
 
 if __name__ == "__main__":
     unittest.main()
