@@ -39,7 +39,7 @@ class OfflineRemediationContractTests(unittest.TestCase):
 
     def test_write_policy_does_not_claim_to_implement_global_authorization(self):
         policy = (ROOT / "docs/gitlab-write-policy.md").read_text(encoding="utf-8")
-        self.assertIn("not an #1011 authorization decision", policy)
+        self.assertIn("are **not** an #1011 authorization decision", policy)
         self.assertIn("every mutation-capable path", policy)
         self.assertIn("deny by default", policy)
 
