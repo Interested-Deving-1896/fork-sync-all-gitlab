@@ -43,6 +43,24 @@ class OfflineRemediationContractTests(unittest.TestCase):
         self.assertIn("every mutation-capable path", policy)
         self.assertIn("deny by default", policy)
 
+    def test_refreshed_mutation_paths_are_recorded_as_blocked(self):
+        policy = (ROOT / "docs/gitlab-write-policy.md").read_text(encoding="utf-8")
+        mirror = (ROOT / "scripts/mirror-chain-gitlab.sh").read_text(encoding="utf-8")
+        forks = (ROOT / "scripts/sync-all-forks-gitlab.sh").read_text(encoding="utf-8")
+        variant = (ROOT / "scripts/variant-merge.py").read_text(encoding="utf-8")
+        ota_delivery = (ROOT / "scripts/ota-deliver-gitlab.sh").read_text(encoding="utf-8")
+        ota_discovery = (ROOT / "scripts/ota-discover-gitlab.sh").read_text(encoding="utf-8")
+        api_helper = (ROOT / "scripts/gl-api.sh").read_text(encoding="utf-8")
+
+        self.assertIn("all of these writer paths remain blocked for live use", policy)
+        self.assertIn("git push --quiet --force", mirror)
+        self.assertIn("refs/heads/*:refs/heads/*", mirror)
+        self.assertIn("upstream/${branch}:refs/heads/${branch}", forks)
+        self.assertIn("--allow-live-writes", variant)
+        self.assertIn('ota_branch="ota/${OTA_VERSION}"', ota_delivery)
+        self.assertIn('gl_api POST "projects/${source_id_self}/merge_requests"', ota_discovery)
+        self.assertIn(': "${GITLAB_TOKEN:?GITLAB_TOKEN is required}"', api_helper)
+
 
 if __name__ == "__main__":
     unittest.main()
