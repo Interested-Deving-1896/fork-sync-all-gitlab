@@ -18,3 +18,15 @@ These environment-variable checks are adapter-local operational guardrails only.
 Before any provider mutation is considered, the canonical FSA #1011 gate must issue a cryptographically verifiable, operation-bound decision and every mutation-capable path must enforce it immediately before the write. Missing, malformed, stale, expired, replayed, mismatched, revoked, or out-of-scope decisions must deny by default. This repository currently does not claim that such a verifier or complete writer interception is implemented.
 
 CI variables must be scoped and protected by the project administrator. No credentials, project settings, schedules, or live provider state are changed by this policy patch.
+
+## Additional blockers from the refreshed 15-commit source diff
+
+The following findings were established by read-only inspection at source commit `a551b7f8d3b1d6a5d01921cbd499aea17a7a0688`. They are static findings; no scripts, workflows, pipelines, or provider endpoints were executed.
+
+- **Mirror-chain ref overwrite:** `scripts/mirror-chain-gitlab.sh` uses `git push --force` with wildcard refspecs for both `refs/heads/*` and `refs/tags/*`. The adjacent comment says GitLab-only branches are preserved, but the actual refspecs do not implement that exclusion. A destination ref can therefore be overwritten.
+- **Fork fallback overwrite:** `scripts/sync-all-forks-gitlab.sh` contains a fallback that force-pushes `upstream/<branch>` to the fork's `refs/heads/<branch>`. The fallback is guarded by adapter-local `FORCE`, `ALLOW_FORCE_SYNC`, and `ALLOW_LIVE_WRITES` checks, not by the canonical #1011 operation-bound verifier.
+- **Cross-provider default-branch writes:** `scripts/variant-merge.py` contains GitHub contents PUT and GitLab file POST/PUT paths. Its local `--allow-live-writes` option can authorize direct writes to provider default branches; this is not a canonical #1011 decision or complete writer interception.
+- **OTA consumer mutations:** `scripts/ota-deliver-gitlab.sh` clones consumer repositories, creates `ota/<version>` branches, pushes them, and opens merge requests. `scripts/ota-discover-gitlab.sh` can update the registry, push a discovery branch, and open a merge request. These are mutation-capable workflows, not read-only discovery.
+- **Credential-bearing API helper:** `scripts/gl-api.sh` requires `GITLAB_TOKEN` and exposes arbitrary HTTP methods. It is not a suitable read-only MPEF transport boundary.
+
+**Disposition:** all of these writer paths remain blocked for live use. Adapter-local flags, CI variable defaults, manual workflow triggers, or a successful dry-run do not establish #1011 authorization. Reconsideration requires the canonical cryptographic operation-bound decision and enforcement at every provider write, Git ref push, child process, retry, workflow, and recovery path. Mirror operations additionally require exact ref allowlists and non-force update semantics unless a separately scoped operation is explicitly approved. Cross-provider default-branch writes require a separately approved PR-based lifecycle rather than implicit direct writes.
