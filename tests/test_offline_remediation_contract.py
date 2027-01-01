@@ -69,8 +69,6 @@ class OfflineRemediationContractTests(unittest.TestCase):
         self.assertIn("does not verify that this origin matches", policy)
         self.assertIn("not a read-only opt-in preview", policy)
 
-if __name__ == "__main__":
-    unittest.main()
 
 
     def test_cross_variant_ci_writer_is_explicitly_blocked(self):
@@ -83,3 +81,6 @@ if __name__ == "__main__":
         self.assertIn('DRY_RUN: "true"', ci)
         self.assertIn('ALLOW_LIVE_WRITES:-false', wrapper)
         self.assertIn("--allow-live-writes", wrapper)
+
+if __name__ == "__main__":
+    unittest.main()
