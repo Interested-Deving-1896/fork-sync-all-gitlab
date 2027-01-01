@@ -82,5 +82,16 @@ class OfflineRemediationContractTests(unittest.TestCase):
         self.assertIn('ALLOW_LIVE_WRITES:-false', wrapper)
         self.assertIn("--allow-live-writes", wrapper)
 
+
+
+    def test_policy_workflow_is_read_only_and_action_pins_are_visible(self):
+        workflow = (ROOT / ".github/workflows/adapter-policy-tests.yml").read_text(encoding="utf-8")
+        self.assertIn("pull_request:", workflow)
+        self.assertIn("contents: read", workflow)
+        self.assertIn("actions/checkout@v4", workflow)
+        self.assertIn("actions/setup-python@v5", workflow)
+        self.assertNotIn("pull_request_target:", workflow)
+        self.assertNotIn("contents: write", workflow)
+
 if __name__ == "__main__":
     unittest.main()
