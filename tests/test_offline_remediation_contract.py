@@ -71,3 +71,15 @@ class OfflineRemediationContractTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+    def test_cross_variant_ci_writer_is_explicitly_blocked(self):
+        policy = (ROOT / "docs/gitlab-write-policy.md").read_text(encoding="utf-8")
+        ci = (ROOT / ".gitlab-ci.yml").read_text(encoding="utf-8")
+        wrapper = (ROOT / "scripts/sync-variant-gitlab-to-github.sh").read_text(encoding="utf-8")
+        self.assertIn("sync-to-github", policy)
+        self.assertIn("GH_TOKEN", policy)
+        self.assertIn("default branch", policy)
+        self.assertIn('DRY_RUN: "true"', ci)
+        self.assertIn('ALLOW_LIVE_WRITES:-false', wrapper)
+        self.assertIn("--allow-live-writes", wrapper)
