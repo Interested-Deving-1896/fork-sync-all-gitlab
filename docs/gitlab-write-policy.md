@@ -43,3 +43,15 @@ Further read-only inspection of `a551b7f8d3b1d6a5d01921cbd499aea17a7a0688` ident
 - **Materializer trigger and side effects:** `scripts/materialize_global_root.py` fetches named branches into local remote-tracking refs and deletes/recreates the local `materialized/` output directory. The enclosing workflow additionally publishes a branch and PR. This is reproducible snapshot generation, but it is not a no-side-effect CI job.
 
 **Disposition:** keep all such jobs disabled from MPEF and treat workflow dispatch, pipeline variable changes, protected-variable access, and token-bearing operations as separately gated. Before activation, bind each job to the canonical #1011 operation decision, remove variable-override bypasses, narrow token permissions, validate trusted origins, and intercept every write immediately before execution. No workflow or pipeline was dispatched in this audit.
+
+
+## Cross-variant GitLab-to-GitHub writer path
+
+A further read-only inspection of the pinned `.gitlab-ci.yml` and `scripts/sync-variant-gitlab-to-github.sh` identified a concrete scheduled/push-triggered provider-write chain:
+
+- The `sync-to-github` job is eligible on default-branch changes to the shared OTA registry/blocklist, on its schedule, and on a manual web pipeline.
+- The job invokes `scripts/sync-variant-gitlab-to-github.sh`, which requires both `GH_TOKEN` and `GITLAB_TOKEN`, defaults `DRY_RUN` to true, and passes `--allow-live-writes` when `DRY_RUN=false` and `ALLOW_LIVE_WRITES=true`.
+- The wrapper invokes `scripts/variant-merge.py`. In the GitLab-to-GitHub direction, that script can use the GitHub Contents API PUT to update shared registry/blocklist files on the GitHub repository's default branch. Its authorization remains the local CLI flag, not a canonical #1011 decision.
+- The job-level `DRY_RUN: "true"` remains overridable by higher-precedence CI variables. The script's token requirements and API write implementation are not intercepted by a shared operation-bound authorization verifier.
+
+**Disposition:** treat this as an additional cross-provider writer and credential-bearing execution path. Do not schedule, manually run, or activate it as an MPEF collection action. Before any future use, require canonical #1011 authorization bound to the exact repository, refs, files, direction, plan digest, and head; verify the decision immediately before the GitHub write; use a narrowly scoped token; and remove CI variable override as an authorization mechanism. No job, token, pipeline, or provider endpoint was executed during this inspection.
