@@ -93,5 +93,18 @@ class OfflineRemediationContractTests(unittest.TestCase):
         self.assertNotIn("pull_request_target:", workflow)
         self.assertNotIn("contents: write", workflow)
 
+
+
+    def test_staged_union_workflow_is_read_only_and_boundedness_gap_is_documented(self):
+        workflow = (ROOT / ".github/workflows/staged-union-validation.yml").read_text(encoding="utf-8")
+        policy = (ROOT / "docs/gitlab-write-policy.md").read_text(encoding="utf-8")
+        self.assertIn("pull_request:", workflow)
+        self.assertIn("contents: read", workflow)
+        self.assertIn("actions/checkout@v4", workflow)
+        self.assertIn("actions/setup-python@v5", workflow)
+        self.assertNotIn("pull_request_target:", workflow)
+        self.assertIn("Staged-union validation workflow", policy)
+        self.assertIn("no explicit", policy)
+
 if __name__ == "__main__":
     unittest.main()
