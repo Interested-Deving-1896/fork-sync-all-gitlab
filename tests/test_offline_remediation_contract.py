@@ -106,5 +106,26 @@ class OfflineRemediationContractTests(unittest.TestCase):
         self.assertIn("Staged-union validation workflow", policy)
         self.assertIn("no explicit", policy)
 
+
+    def test_template_propagation_uses_manifest_and_recursive_exclusions(self):
+        script = (ROOT / "scripts/sync-template-gitlab.sh").read_text(encoding="utf-8")
+        policy = (ROOT / "docs/gitlab-write-policy.md").read_text(encoding="utf-8")
+        self.assertIn('MANIFEST_FILE="${MANIFEST_FILE:-config/template-manifest.yml}"', script)
+        self.assertIn('find . -type f', script)
+        self.assertIn('case "$path" in', script)
+        self.assertIn('  failed=0;', script)
+        self.assertIn("Manifest is descriptive, not enforced", policy)
+        self.assertIn("Recursive exclusions do not work as written", policy)
+        self.assertIn("Failure accounting is misleading", policy)
+
+    def test_gitlab_api_origin_is_validated_before_token_use(self):
+        helper = (ROOT / "scripts/gl-api.sh").read_text(encoding="utf-8")
+        policy = (ROOT / "docs/gitlab-write-policy.md").read_text(encoding="utf-8")
+        self.assertIn('GITLAB_URL="${GITLAB_URL:-https://gitlab.com}"', helper)
+        self.assertIn('"PRIVATE-TOKEN: ${GITLAB_TOKEN}"', helper)
+        self.assertIn("API token destination is configurable", policy)
+        self.assertIn("HTTPS origin allowlist", policy)
+        self.assertIn("No template sync or API request was executed", policy)
+
 if __name__ == "__main__":
     unittest.main()
