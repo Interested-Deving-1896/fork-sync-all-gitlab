@@ -62,5 +62,12 @@ class OfflineRemediationContractTests(unittest.TestCase):
         self.assertIn(': "${GITLAB_TOKEN:?GITLAB_TOKEN is required}"', api_helper)
 
 
+    def test_workflow_and_ci_write_paths_are_explicitly_blocked(self):
+        policy = (ROOT / "docs/gitlab-write-policy.md").read_text(encoding="utf-8")
+        self.assertIn("contents: write", policy)
+        self.assertIn("Pipeline, project, group, or instance variable precedence", policy)
+        self.assertIn("does not verify that this origin matches", policy)
+        self.assertIn("not a read-only opt-in preview", policy)
+
 if __name__ == "__main__":
     unittest.main()
