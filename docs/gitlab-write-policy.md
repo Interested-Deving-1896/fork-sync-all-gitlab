@@ -65,3 +65,10 @@ Read-only inspection of `.github/workflows/adapter-policy-tests.yml` on `main` f
 - The job does not set an explicit `timeout-minutes`, so a stuck test job is bounded only by the platform default.
 
 Pin third-party actions to reviewed full commit SHAs (with version comments), set a bounded job timeout, and keep `pull_request` rather than `pull_request_target`. This is a hardening recommendation, not evidence that the current workflow has write access. The workflow was inspected but not dispatched; no CI result is inferred.
+
+
+## Staged-union validation workflow
+
+The pinned source also adds `.github/workflows/staged-union-validation.yml`. It runs on pull requests targeting `unified/osp-ooc-global-root` when staged import paths or its test/workflow change, and on two named validation/reconciliation branches. It declares `contents: read` and runs only `tests/test_staged_union.py`; no provider-write permission or `pull_request_target` trigger is present in the inspected file.
+
+Like the adapter policy-test workflow, it uses floating `actions/checkout@v4` and `actions/setup-python@v5` references and has no explicit `timeout-minutes`. Pin action SHAs and bound execution time. This is a CI supply-chain/reliability hardening item, not a writer-path finding. The workflow was not dispatched.
