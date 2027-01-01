@@ -55,3 +55,13 @@ A further read-only inspection of the pinned `.gitlab-ci.yml` and `scripts/sync-
 - The job-level `DRY_RUN: "true"` remains overridable by higher-precedence CI variables. The script's token requirements and API write implementation are not intercepted by a shared operation-bound authorization verifier.
 
 **Disposition:** treat this as an additional cross-provider writer and credential-bearing execution path. Do not schedule, manually run, or activate it as an MPEF collection action. Before any future use, require canonical #1011 authorization bound to the exact repository, refs, files, direction, plan digest, and head; verify the decision immediately before the GitHub write; use a narrowly scoped token; and remove CI variable override as an authorization mechanism. No job, token, pipeline, or provider endpoint was executed during this inspection.
+
+
+## Offline CI workflow hardening observations
+
+Read-only inspection of `.github/workflows/adapter-policy-tests.yml` on `main` found a pull-request workflow with `contents: read` and an offline unittest command. This is materially safer than the provider-writer workflows above, and its permissions should remain read-only. Two reproducibility/supply-chain improvements remain:
+
+- `actions/checkout@v4` and `actions/setup-python@v5` are floating major-version tags rather than immutable action commit pins.
+- The job does not set an explicit `timeout-minutes`, so a stuck test job is bounded only by the platform default.
+
+Pin third-party actions to reviewed full commit SHAs (with version comments), set a bounded job timeout, and keep `pull_request` rather than `pull_request_target`. This is a hardening recommendation, not evidence that the current workflow has write access. The workflow was inspected but not dispatched; no CI result is inferred.
